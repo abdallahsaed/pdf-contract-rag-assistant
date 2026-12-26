@@ -18,7 +18,7 @@ PDF Contract
 Loader (pdfplumber — plain text extraction)
     │
     ▼
-Chunker (RecursiveCharacterTextSplitter, 800 chars / 100 overlap)
+Chunker (one chunk per clause or table row)
     │
     ▼
 Embedder (sentence-transformers/all-MiniLM-L6-v2 → ChromaDB)
@@ -52,7 +52,7 @@ Dense (embedding-based) retrieval is good at matching *meaning*, but can miss ex
 | Component | Tool |
 |---|---|
 | PDF parsing | `pdfplumber` (plain text extraction per page) |
-| Chunking | LangChain `RecursiveCharacterTextSplitter` |
+| Chunking | By clause and table row ([docs/chunking.md](docs/chunking.md)), long clauses split with LangChain `RecursiveCharacterTextSplitter` |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (local, HuggingFace) |
 | Vector store | ChromaDB (local, persisted to disk) |
 | Sparse retrieval | BM25 (`rank_bm25`) |

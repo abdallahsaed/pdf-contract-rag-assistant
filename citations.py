@@ -14,12 +14,9 @@ for the lines that support the answer in the text the LLM was given:
 
 import re
 
-from chunker import CLAUSE_HEADING, clause_after
-
 WINDOW = 3  # lines per passage; one sentence usually spans 2-3 PDF lines
 
 NUMBER = re.compile(r"\d+(?:[.,:]\d+)*(?: ?%| ?per ?cent| (?:working )?(?:days?|months?|years?|weeks?|hours?))?", re.I)
-ROW_CLAUSE = re.compile(r"^[A-Z][^\d]{3,80}? (\d{1,2}\.\d{1,2}(?:\.\d{1,2})*)\b")
 STOPWORDS = set(
     "the and for that this with from are was has have shall will must may not any its "
     "which who what when where how contract contractor employer engineer stated".split()
@@ -68,32 +65,19 @@ def supports(question, answer, passage):
     return bool(facts) and len(facts & words(passage)) / len(facts) >= WORD_SUPPORT
 
 
-def passages(text):
-    """Overlapping groups of lines, with the position of their first line."""
-    lines = text.split("\n")
+def passages(source):
+    """Overlapping groups of lines. The added title is not a quote, so skip it."""
+    lines = source["text"].split("\n")
+    if source["title"]:
+        lines = lines[1:]
     for start in range(max(1, len(lines) - WINDOW + 1)):
-        yield start, "\n".join(lines[start:start + WINDOW])
-
-
-def find_clause(source, start, passage, facts, extract):
-    """The clause of the first line that states a fact from the answer."""
-    lines = passage.split("\n")
-    position = next((i for i, line in enumerate(lines) if facts & extract(line)), 0)
-    before = source["text"].split("\n")[:start + position + 1]
-    clause = clause_after("\n".join(before), source["clause"] or None)
-    if clause is None:
-        # Outside the clauses, a table row can name its own ("Retention 14.3 5%")
-        for line in reversed(lines[:position + 1]):
-            row = ROW_CLAUSE.match(line)
-            if row:
-                return row.group(1)
-    return clause
+        yield "\n".join(lines[start:start + WINDOW])
 
 
 def cite(question, answer, sources, score):
     """
     Parameters:
-        sources: list of {"text", "page", "clause"} given to the LLM
+        sources: list of {"text", "page", "clause", "title"} given to the LLM
         score: function taking [(query, passage), ...] and returning relevance
 
     Returns:
@@ -104,20 +88,20 @@ def cite(question, answer, sources, score):
         return None
 
     found = [
-        (source, start, passage)
+        (source, passage)
         for source in sources
-        for start, passage in passages(source["text"])
+        for passage in passages(source)
         if supports(question, answer, passage)
     ]
     if not found:
         return None
 
     query = f"{question} {answer}"
-    scores = score([(query, passage) for _, _, passage in found])
-    source, start, passage = found[max(range(len(found)), key=lambda i: scores[i])]
+    scores = score([(query, passage) for _, passage in found])
+    source, passage = found[max(range(len(found)), key=lambda i: scores[i])]
     return {
         "page": source["page"],
-        "clause": find_clause(source, start, passage, *answer_facts(question, answer)),
+        "clause": source["clause"],
         "quote": passage,
         "context": source["text"],
     }

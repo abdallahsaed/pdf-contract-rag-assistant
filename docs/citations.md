@@ -10,7 +10,7 @@
 
 ## How it works now
 
-1. **Indexing** (`loader.py`, `chunker.py`): pages start from 1, and each chunk stores the clause it starts in. A clause that continues on the next page keeps its number.
+1. **Indexing** (`loader.py`, `chunker.py`): pages start from 1, and each chunk stores its clause number, also when the clause continues on the next page.
 2. **Citing** (`citations.py`): after the LLM answers, the code searches the text the LLM was given for a 3-line passage that contains every number in the answer ("5%", "14 days"). For answers without numbers, most of the words must match. If several passages qualify, the cross-encoder picks the closest.
 3. **Checking:** if no passage qualifies, the app says the answer is not verified.
 

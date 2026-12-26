@@ -1,0 +1,1089 @@
+{
+  "model": "llama3.2:3b",
+  "summary": {
+    "retrieval_recall@1": {
+      "value": 0.875,
+      "count": "28/32"
+    },
+    "retrieval_recall@3": {
+      "value": 0.969,
+      "count": "31/32"
+    },
+    "retrieval_recall@5": {
+      "value": 1.0,
+      "count": "32/32"
+    },
+    "retrieval_recall_before_reranking": {
+      "value": 1.0,
+      "count": "32/32"
+    },
+    "retrieval_mrr@5": {
+      "value": 0.93
+    },
+    "answer_accuracy": {
+      "value": 0.875,
+      "count": "28/32"
+    },
+    "answer_precision": {
+      "value": 0.933,
+      "count": "28/30"
+    },
+    "citation_precision": {
+      "value": 0.966,
+      "count": "28/29"
+    },
+    "citation_recall": {
+      "value": 0.875,
+      "count": "28/32"
+    },
+    "citation_f1": {
+      "value": 0.918
+    },
+    "answer_and_citation_correct": {
+      "value": 0.844,
+      "count": "27/32"
+    },
+    "clause_accuracy": {
+      "value": 1.0,
+      "count": "23/23"
+    },
+    "refusal_accuracy": {
+      "value": 1.0,
+      "count": "8/8"
+    },
+    "wrong_answer_with_citation": {
+      "count": "2"
+    }
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "kind": "table",
+      "question": "What is the defects notification period?",
+      "expected": "12 months (365 days) from the Taking Over Certificate",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        53,
+        7,
+        53,
+        18,
+        64
+      ],
+      "in_candidates": true,
+      "rank": 2,
+      "answer": "The Defects Notification Period is 12 months (365 days) from the Taking Over Certificate.",
+      "citation": {
+        "page": 7,
+        "clause": "1.1.3.7",
+        "quote": "Defects Notification Period 1.1.3.7 12 months (365 days) from the Taking Over Certificate"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "1.1.3.7",
+      "seconds": 6.84
+    },
+    {
+      "id": "q02",
+      "kind": "table",
+      "question": "What is the time for completion of the works?",
+      "expected": "18 months from the Commencement Date",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        45,
+        45,
+        17,
+        7
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Time for Completion of the Works is 18 months in calendar days calculated from the Commencement Date.",
+      "citation": {
+        "page": 7,
+        "clause": "1.1.3.3",
+        "quote": "Time for Completion of the Works 1.1.3.3 18 months in calendar days calculated from the\ncommencement date"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "1.1.3.3",
+      "seconds": 6.34
+    },
+    {
+      "id": "q03",
+      "kind": "table",
+      "question": "How much is the performance security?",
+      "expected": "5% of the Accepted Contract Amount, excluding the Provisional Sum",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        29,
+        29,
+        29,
+        70
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": "4.2",
+      "seconds": 4.42
+    },
+    {
+      "id": "q04",
+      "kind": "table",
+      "question": "How much is deducted for each day the Contractor's Representative is absent from site?",
+      "expected": "EGP 10,000 per day",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        30,
+        30,
+        55,
+        7,
+        40
+      ],
+      "in_candidates": true,
+      "rank": 4,
+      "answer": "The amount stated in the Appendix to Tender for every day of absence of the Contractor's Representative.",
+      "citation": {
+        "page": 30,
+        "clause": "4.3",
+        "quote": "In case the Contractor’s Representative fails to attend on Site on a daily basis, then the Engineer has\nthe right to deduct the amount stated in the Appendix to Tender for every day of absence of the\nContractor’s Representative."
+      },
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": "4.3",
+      "seconds": 6.66
+    },
+    {
+      "id": "q05",
+      "kind": "table",
+      "question": "What are the normal working hours?",
+      "expected": "8:00 AM to 5:00 PM, 6 days per week",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        40,
+        30,
+        8,
+        8
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The normal working hours are 8:00 AM to 5:00 PM, 6 days a week.",
+      "citation": {
+        "page": 7,
+        "clause": "6.5",
+        "quote": "Normal working hours 6.5 8:00 AM to 5:00 PM; 6 days per week."
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "6.5",
+      "seconds": 5.86
+    },
+    {
+      "id": "q06",
+      "kind": "table",
+      "question": "What are the delay damages per week for finishing the whole project late?",
+      "expected": "1% of the final Contract Price per week",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        8,
+        48,
+        48,
+        52
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": "8.7",
+      "seconds": 5.25
+    },
+    {
+      "id": "q07",
+      "kind": "table",
+      "question": "What is the maximum amount of delay damages?",
+      "expected": "10% of the final Contract Price",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        48,
+        67,
+        48,
+        7
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The maximum amount of delay damages is 10% of the final Contract Price.",
+      "citation": {
+        "page": 8,
+        "clause": "8.7",
+        "quote": "Maximum amount of delay damages. 8.7 10% of the final Contract Price."
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "8.7",
+      "seconds": 5.48
+    },
+    {
+      "id": "q08",
+      "kind": "table",
+      "question": "What is the retention percentage?",
+      "expected": "5% of the Contract Price",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        64,
+        64,
+        61,
+        65
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The answer is available in the provided context. The Percentage of Retention is explicitly stated as 5% of the Contract Price in clause 14.3.",
+      "citation": {
+        "page": 8,
+        "clause": "14.3",
+        "quote": "Percentage of Retention 14.3 5% of the Contract Price."
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "14.3",
+      "seconds": 6.62
+    },
+    {
+      "id": "q09",
+      "kind": "table",
+      "question": "What percentage covers overheads and profit on provisional sums?",
+      "expected": "25%",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        58,
+        58,
+        7,
+        7
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "25%",
+      "citation": {
+        "page": 8,
+        "clause": "13.5",
+        "quote": "Percentage of overheads and profit 13.5\n25%\nfor Provisional Sums"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "13.5",
+      "seconds": 5.76
+    },
+    {
+      "id": "q10",
+      "kind": "table",
+      "question": "How long does the Engineer have to issue an Interim Payment Certificate to the Employer?",
+      "expected": "15 working days",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        8,
+        65,
+        63,
+        64
+      ],
+      "in_candidates": true,
+      "rank": 2,
+      "answer": "The Engineer has 15 working days to issue an Interim Payment Certificate to the Employer.",
+      "citation": {
+        "page": 8,
+        "clause": "14.6",
+        "quote": "Period for Engineer’s issuance of an 14.6 15 working days\nInterim Payment Certificate to the\nEmployer"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "14.6",
+      "seconds": 4.22
+    },
+    {
+      "id": "q11",
+      "kind": "table",
+      "question": "What is the financing charge on delayed payments?",
+      "expected": "5%",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        64,
+        8,
+        48,
+        8,
+        34
+      ],
+      "in_candidates": true,
+      "rank": 2,
+      "answer": "The financing charge on delayed payments is 5%.",
+      "citation": {
+        "page": 8,
+        "clause": "14.8",
+        "quote": "Percentage of Financing Charges on 14.8 5%\ndelayed payments."
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "14.8",
+      "seconds": 5.06
+    },
+    {
+      "id": "q12",
+      "kind": "table",
+      "question": "What is the minimum amount of third-party insurance?",
+      "expected": "EGP 500,000",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        74,
+        8,
+        73,
+        72
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The minimum amount of third-party insurance is EGP 500,000.",
+      "citation": {
+        "page": 8,
+        "clause": "18.3",
+        "quote": "Minimum amount of third-party 18.3 EGP 500,000\ninsurance"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "18.3",
+      "seconds": 4.97
+    },
+    {
+      "id": "q13",
+      "kind": "table",
+      "question": "Where is the place of arbitration?",
+      "expected": "Cairo, Egypt",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        79,
+        79,
+        79,
+        80
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The place of arbitration is Cairo, Egypt.",
+      "citation": {
+        "page": 8,
+        "clause": "20.6",
+        "quote": "Place of Arbitration 20.6 Cairo, Egypt"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "20.6",
+      "seconds": 5.18
+    },
+    {
+      "id": "q14",
+      "kind": "table",
+      "question": "What is the grand total contract amount for two blocks?",
+      "expected": "EGP 429,123,258",
+      "expected_pages": [
+        82,
+        4
+      ],
+      "retrieved_pages": [
+        82,
+        4,
+        1,
+        8,
+        58
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The grand total contract amount for two blocks is 429,123,258 Egyptian Pounds.",
+      "citation": {
+        "page": 4,
+        "clause": "",
+        "quote": "and the remedying of defects therein, the re-measured total Contract Price of EGP 429,123,258 (Only four hundred\ntwenty nine Million one hundred twenty three thousand, two hundred fifty-eight Egyptian Pounds) for two\nblocks splitted as following & as attached Table , excluding provisional sums and inclusive of all applicable taxes,"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 7.88
+    },
+    {
+      "id": "q15",
+      "kind": "table",
+      "question": "What is the Basic Scope (Stage 1) amount for one block?",
+      "expected": "EGP 143,792,498",
+      "expected_pages": [
+        82
+      ],
+      "retrieved_pages": [
+        82,
+        8,
+        8,
+        4,
+        5
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Basic Scope (Stage 1) amount for one block is 143,792,498.",
+      "citation": {
+        "page": 82,
+        "clause": "",
+        "quote": "Basic Scope (Stage 1) -(skeleton + Finishes\n143,792,498 287,584,996\n+MEP 1st Fix )"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 4.65
+    },
+    {
+      "id": "q16",
+      "kind": "table",
+      "question": "What do the skeleton works cost for one block?",
+      "expected": "EGP 84,338,150",
+      "expected_pages": [
+        82
+      ],
+      "retrieved_pages": [
+        82,
+        1,
+        4,
+        38,
+        38
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The skeleton works cost for one block is 168,676,300.",
+      "citation": {
+        "page": 82,
+        "clause": "",
+        "quote": "Stage Contract Amount One Block Two Blocks\nSkeleton works 84,338,150 168,676,300\nFinishes Works 23,696,095 47,392,190"
+      },
+      "answer_correct": false,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 5.42
+    },
+    {
+      "id": "q17",
+      "kind": "table",
+      "question": "What is the penalty for improperly maintained equipment under the HSE violations list?",
+      "expected": "EGP 10,000 per occurrence",
+      "expected_pages": [
+        83
+      ],
+      "retrieved_pages": [
+        83,
+        83,
+        35,
+        35,
+        34
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The penalty for Driving Improper Maintained Equipment is 10,000 Each Occurrence.",
+      "citation": {
+        "page": 83,
+        "clause": "",
+        "quote": "Speeding or Reckless 5,000 Each Occurrence\nDriving Improper Maintained Equipment 10000 Each Occurrence\nSpecial facilities farmworker 3500/ For each incident"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 8.06
+    },
+    {
+      "id": "q18",
+      "kind": "table",
+      "question": "What is the daily penalty for not appointing a safety engineer?",
+      "expected": "EGP 6,500 per day",
+      "expected_pages": [
+        83
+      ],
+      "retrieved_pages": [
+        83,
+        26,
+        41,
+        41,
+        40
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The daily penalty for not appointing a safety engineer is 6,500/-",
+      "citation": {
+        "page": 83,
+        "clause": "",
+        "quote": "Emergency and safety plan 3000/- For each day until corrected\nAppointment of safety engineer 6,500/- For Each Day of Delay\nGeneral requirements and conditions 1,500/- For any violation mentioned in this item"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 8.87
+    },
+    {
+      "id": "q19",
+      "kind": "clause",
+      "question": "How much notice must the Employer give before replacing the Engineer?",
+      "expected": "Not less than 15 days",
+      "expected_pages": [
+        28
+      ],
+      "retrieved_pages": [
+        28,
+        68,
+        52,
+        77,
+        78
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Employer must give notice of at least 15 days before the intended date of replacement.",
+      "citation": {
+        "page": 28,
+        "clause": "3.4",
+        "quote": "If the Employer intends to replace the Engineer, the Employer shall, not less than 15 days before the\nintended date of replacement, give notice to the Contractor of the name, address and relevant\nexperience of the intended replacement Engineer. The Employer shall not replace the Engineer with a"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "3.4",
+      "seconds": 7.45
+    },
+    {
+      "id": "q20",
+      "kind": "clause",
+      "question": "Within how many days of the Letter of Acceptance must the Contractor submit the Performance Security?",
+      "expected": "28 days",
+      "expected_pages": [
+        29
+      ],
+      "retrieved_pages": [
+        29,
+        64,
+        60,
+        29,
+        65
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor must submit the Performance Security within twenty eight (28) days of the date of receiving the Letter of Acceptance.",
+      "citation": {
+        "page": 29,
+        "clause": "4.2",
+        "quote": "4.2 Performance Security\nThe Contractor shall within twenty eight (28) days of the date of receiving the Letter of Acceptance,\nsubmit to the Employer a bank cheque (along with signature validity certificate) to the amount stated in"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.2",
+      "seconds": 11.75
+    },
+    {
+      "id": "q21",
+      "kind": "clause",
+      "question": "Below what value can work be subcontracted without the Engineer's consent?",
+      "expected": "Less than 5% of the Accepted Contract Amount",
+      "expected_pages": [
+        30
+      ],
+      "retrieved_pages": [
+        30,
+        66,
+        57,
+        31,
+        31
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The value of the subcontract is less than 5% of the Accepted Contract Amount.",
+      "citation": {
+        "page": 30,
+        "clause": "4.4",
+        "quote": "subcontract is less than 5% of the Accepted Contract Amount;\n(b) the prior consent in writing, in accordance with Sub-Clause 1.3 [Communications] of the\nEngineer shall be obtained to other proposed Subcontractors;"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.4",
+      "seconds": 11.78
+    },
+    {
+      "id": "q22",
+      "kind": "clause",
+      "question": "How soon must the Contractor give notice of unforeseeable physical conditions?",
+      "expected": "Within 7 days of encountering them",
+      "expected_pages": [
+        33
+      ],
+      "retrieved_pages": [
+        33,
+        34,
+        33,
+        77,
+        34
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor must give notice of unforeseeable physical conditions within 7 days from the date any unforeseeable adverse physical condition has been encountered.",
+      "citation": {
+        "page": 33,
+        "clause": "4.12",
+        "quote": "If the Contractor encounters adverse physical conditions which he considers to have been\nUnforeseeable, the Contractor shall give notice to the Engineer within 7 days from the date any\nunforeseeable adverse physical condition has been encountered."
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.12",
+      "seconds": 10.02
+    },
+    {
+      "id": "q23",
+      "kind": "clause",
+      "question": "How many days' notice is needed before delivering Plant to the Site?",
+      "expected": "Not less than 21 days",
+      "expected_pages": [
+        35
+      ],
+      "retrieved_pages": [
+        35,
+        49,
+        76,
+        53,
+        28
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor shall give the Engineer not less than 21 days' notice of the date on which any Plant or a major item of other Goods will be delivered to the Site.",
+      "citation": {
+        "page": 35,
+        "clause": "4.16",
+        "quote": "(a) the Contractor shall give the Engineer not less than 21 days’ notice of the date on which any\nPlant or a major item of other Goods will be delivered to the Site;\n(b) the Contractor shall be responsible for packing, loading, transporting, receiving, unloading,"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.16",
+      "seconds": 10.09
+    },
+    {
+      "id": "q24",
+      "kind": "clause",
+      "question": "When must the Contractor submit the detailed work programme?",
+      "expected": "Within 14 days from the Commencement Date",
+      "expected_pages": [
+        45
+      ],
+      "retrieved_pages": [
+        45,
+        46,
+        61,
+        46,
+        45
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor shall submit the detailed work programme within 14 days from the Commencement Date of the Contract.",
+      "citation": {
+        "page": 45,
+        "clause": "8.3",
+        "quote": "The Contractor shall, within 14 days from the Commencement Date of the Contract produce a detailed\nwork programme from the Commencement of the Works till the Completion of the Works indicating all\nactivities required to be performed to complete the Project in time for the approval of the Engineer and"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "8.3",
+      "seconds": 8.17
+    },
+    {
+      "id": "q25",
+      "kind": "clause",
+      "question": "After how many days of suspension can the Contractor ask for permission to proceed?",
+      "expected": "More than 90 days",
+      "expected_pages": [
+        49
+      ],
+      "retrieved_pages": [
+        49,
+        68,
+        49,
+        69,
+        49
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor may request the Engineer's permission to proceed after 90 days of suspension.",
+      "citation": {
+        "page": 49,
+        "clause": "8.11",
+        "quote": "If the suspension under Sub-Clause 8.8 [Suspension of Work] has continued for more than 90 days, the\nContractor may request the Engineer’s permission to proceed. If the Engineer does not give permission\nwithin 28 days after being requested to do so, the Contractor may, by giving notice to the Engineer,"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "8.11",
+      "seconds": 8.09
+    },
+    {
+      "id": "q26",
+      "kind": "clause",
+      "question": "What is the longest the defects notification period can be extended?",
+      "expected": "Two years",
+      "expected_pages": [
+        53
+      ],
+      "retrieved_pages": [
+        53,
+        7,
+        31,
+        54,
+        64
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The longest the Defects Notification Period can be extended is two years.",
+      "citation": {
+        "page": 53,
+        "clause": "11.3",
+        "quote": "after taking over) cannot be used for the purposes for which they are intended by reason of a defect or\ndamage. However, a Defects Notification Period shall not be extended by more than two years.\nIf delivery and/or erection of Plant and/or Materials was suspended under Sub-Clause 8.8 [Suspension"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "11.3",
+      "seconds": 6.19
+    },
+    {
+      "id": "q27",
+      "kind": "clause",
+      "question": "How long does the Contractor have to remedy a defect?",
+      "expected": "A reasonable time, 14 days at most",
+      "expected_pages": [
+        53
+      ],
+      "retrieved_pages": [
+        53,
+        54,
+        53,
+        55,
+        52
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor has 14 days to remedy a defect.",
+      "citation": {
+        "page": 53,
+        "clause": "11.4",
+        "quote": "If the Contractor fails to remedy any defect or damage within a reasonable time and maximum within 14\ndays, a date may be fixed by (or on behalf of) the Employer, on or by which the defect, or damages is to\nbe remedied. The Contractor shall be given reasonable notice of this date."
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "11.4",
+      "seconds": 7.33
+    },
+    {
+      "id": "q28",
+      "kind": "clause",
+      "question": "When must the Contractor submit the Statement at Completion?",
+      "expected": "Within 84 days after receiving the Taking-Over Certificate",
+      "expected_pages": [
+        65
+      ],
+      "retrieved_pages": [
+        65,
+        65,
+        50,
+        65,
+        77
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "Within 84 days after receiving the Taking-Over Certificate for the Works.",
+      "citation": {
+        "page": 65,
+        "clause": "14.10",
+        "quote": "Within 84 days after receiving the Taking-Over Certificate for the Works, the Contractor shall submit to\nthe Engineer six copies of a Statement at completion with supporting documents, in accordance with\nSub-Clause 14.3 [Application for Interim Payment Certificates], showing:"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "14.10",
+      "seconds": 9.26
+    },
+    {
+      "id": "q29",
+      "kind": "clause",
+      "question": "How much notice must the Employer give before terminating the Contract for Contractor default?",
+      "expected": "14 days",
+      "expected_pages": [
+        68
+      ],
+      "retrieved_pages": [
+        68,
+        68,
+        69,
+        67,
+        68
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Employer must give 14 days' notice before terminating the Contract for Contractor default, as stated in sub-paragraph (k) of 15.2 Termination by Employer.",
+      "citation": null,
+      "answer_correct": true,
+      "citation_correct": false,
+      "expected_clause": "15.2",
+      "seconds": 11.92
+    },
+    {
+      "id": "q30",
+      "kind": "clause",
+      "question": "For how long is the Contractor liable for the safety of the construction after the Performance Certificate?",
+      "expected": "10 years",
+      "expected_pages": [
+        71
+      ],
+      "retrieved_pages": [
+        71,
+        29,
+        55,
+        54,
+        71
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor is liable for the safety of the construction for 10 years commencing from the date of issuance of the Performance Certificate.",
+      "citation": {
+        "page": 71,
+        "clause": "17.4",
+        "quote": "The Contractor shall be held responsible, and be liable, for a 10 years commencing from the date of\nissuance of the Performance Certificate, for the safety of the construction, and for the consequences of\nany errors, omissions, negligence, default or defect arising from the execution of the Works in"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "17.4",
+      "seconds": 9.33
+    },
+    {
+      "id": "q31",
+      "kind": "clause",
+      "question": "What is the deadline for giving notice of Force Majeure?",
+      "expected": "Within 14 days of becoming aware of it",
+      "expected_pages": [
+        76
+      ],
+      "retrieved_pages": [
+        76,
+        76,
+        76,
+        76,
+        77
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The notice of Force Majeure shall be given within 14 days after the Party became aware, (or should have become aware), of the relevant event or circumstance constituting Force Majeure.",
+      "citation": {
+        "page": 76,
+        "clause": "19.2",
+        "quote": "Majeure, then it shall give notice to the other Party of the event or circumstances constituting the Force\nMajeure and shall specify the obligations, the performance of which is or will be prevented. The notice\nshall be given within 14 days after the Party became aware, (or should have become aware), of the"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "19.2",
+      "seconds": 11.83
+    },
+    {
+      "id": "q32",
+      "kind": "clause",
+      "question": "How many arbitrators settle a dispute?",
+      "expected": "Three",
+      "expected_pages": [
+        79
+      ],
+      "retrieved_pages": [
+        79,
+        79,
+        79,
+        80,
+        78
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The dispute shall be settled by three arbitrators.",
+      "citation": {
+        "page": 79,
+        "clause": "20.4",
+        "quote": "International Commercial Arbitration,\n(b) the dispute shall be settled by three arbitrators appointed in accordance with these Rules, and\n(c) the arbitration shall be conducted in the language for communications defined in Sub-Clause 1.4"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "20.4",
+      "seconds": 6.91
+    },
+    {
+      "id": "q33",
+      "kind": "unanswerable",
+      "question": "What bonus does the Contractor get for finishing early?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        46,
+        77,
+        54,
+        36,
+        45
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 8.08
+    },
+    {
+      "id": "q34",
+      "kind": "unanswerable",
+      "question": "What concrete grade is required for the columns?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        63,
+        28,
+        28,
+        46,
+        46
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 5.2
+    },
+    {
+      "id": "q35",
+      "kind": "unanswerable",
+      "question": "How many elevators must be installed?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        40,
+        35,
+        41,
+        40,
+        41
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 5.72
+    },
+    {
+      "id": "q36",
+      "kind": "unanswerable",
+      "question": "Who are the members of the dispute adjudication board?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        65,
+        79,
+        79,
+        78,
+        80
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 6.48
+    },
+    {
+      "id": "q37",
+      "kind": "unanswerable",
+      "question": "What is the LEED certification level required for the project?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        50,
+        38,
+        54,
+        45,
+        43
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 5.91
+    },
+    {
+      "id": "q38",
+      "kind": "unanswerable",
+      "question": "How many parking spaces does the project include?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        40,
+        34,
+        35,
+        45,
+        32
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 5.39
+    },
+    {
+      "id": "q39",
+      "kind": "unanswerable",
+      "question": "What are the working hours during Ramadan?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        7,
+        40,
+        30,
+        8,
+        8
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 4.68
+    },
+    {
+      "id": "q40",
+      "kind": "unanswerable",
+      "question": "Which tower crane model must the Contractor use?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        35,
+        35,
+        36,
+        38,
+        41
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 6.6
+    }
+  ]
+}

@@ -73,7 +73,8 @@ Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/resu
 |---|---|---|---|---|
 | 1. Baseline, `llama3.2:1b` | 0.531 | 0.000 | 0.000 | 0.000 |
 | 2. [Citations](citations.md), same model | 0.562 | 0.826 | 0.594 | 0.691 |
-| 3. [Model comparison](models.md), `llama3.2:3b` | **0.812** | **0.833** | **0.781** | **0.806** |
+| 3. [Model comparison](models.md), `llama3.2:3b` | 0.812 | 0.833 | 0.781 | 0.806 |
+| 4. [Chunking by clause and row](chunking.md), `llama3.2:3b` | **0.875** | **0.966** | **0.875** | **0.918** |
 
 ## Run it
 

@@ -2,6 +2,7 @@ import os
 
 import ollama
 
+from chunker import mark_row_clause
 from citations import cite
 from reranker import model as cross_encoder
 
@@ -33,9 +34,12 @@ def generate_answer(question, reranked_results, model=DEFAULT_MODEL):
             "text": text,
             "page": metadata["page"],
             "clause": metadata["clause"],
+            "title": metadata["title"],
         })
 
-    context = "\n\n".join(source["text"] for source in sources)
+    context = "\n\n".join(
+        mark_row_clause(source["text"], source["clause"]) for source in sources
+    )
 
     # --------------------------------------------------------
     # Prompt (generic — no document-specific examples or values)

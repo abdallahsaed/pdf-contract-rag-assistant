@@ -6,6 +6,8 @@ Only models that could fit a 4 GB GPU (the development machine has a Quadro M120
 
 ## Results
 
+Measured before the [chunking step](chunking.md), which improved the two Llama models further.
+
 | Model | Answer accuracy | Answer precision | Citation precision | Citation recall | Citation F1 | Wrong answers with a citation |
 |---|---|---|---|---|---|---|
 | `llama3.2:1b` (current) | 0.562 (18/32) | 0.750 | 0.826 | 0.594 | 0.691 | 5 |
