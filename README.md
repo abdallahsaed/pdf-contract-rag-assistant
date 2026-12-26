@@ -77,11 +77,13 @@ pdf-rag-mvp/
 ├── bm25_retriever.py           # sparse (keyword) retrieval
 ├── hybrid_retriever.py          # Reciprocal Rank Fusion of dense + BM25
 ├── reranker.py                # cross-encoder reranking
+├── prompt.py                  # the prompt, shared by the app and the fine-tuning data
 ├── generator.py               # LLM answer generation via Ollama
 ├── citations.py               # finds and checks the lines that support an answer
 ├── pipeline.py                # orchestrates the full flow (CLI)
 ├── evaluation.py               # scores retrieval, answers and citations
 ├── eval/                      # test questions and saved results
+├── finetune/                  # training data and Colab notebook for QLoRA
 ├── tests/                     # tests for the scoring code
 ├── app.py                    # Streamlit UI
 └── requirements.txt
@@ -124,6 +126,10 @@ Ask a question in plain English (e.g. *"What is the defects notification period?
 ## Evaluation
 
 `python evaluation.py` scores the pipeline on 40 questions about the sample contract: retrieval, answers, citations, and refusing when the contract has no answer. Method, baseline scores and findings: [docs/evaluation.md](docs/evaluation.md). Scores on 28 held-out questions: [docs/heldout.md](docs/heldout.md).
+
+## Fine-tuning
+
+A QLoRA notebook for a free Colab GPU, with training data built from public contracts, aims to reduce wrong refusals. It is ready to run and has no results yet: [docs/finetuning.md](docs/finetuning.md).
 
 ## Known Limitations
 
