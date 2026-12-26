@@ -11,7 +11,7 @@ Only models that could fit a 4 GB GPU (the development machine has a Quadro M120
 | `llama3.2:1b` (current) | 0.562 (18/32) | 0.750 | 0.826 | 0.594 | 0.691 | 5 |
 | `qwen3.5:2b` | 0.625 (20/32) | 0.909 | 0.864 | 0.594 | 0.704 | 2 |
 | `gemma4:e2b` | 0.750 (24/32) | 0.774 | 0.800 | 0.750 | 0.774 | 7 |
-| `qwen3.5:4b` | 0.750 (24/32) | **1.000** | **0.913** | 0.656 | 0.763 | **0** |
+| `qwen3.5:4b` | 0.750 (24/32) | **1.000** | **0.913** | 0.656 | 0.764 | **0** |
 | `llama3.2:3b` | **0.812 (26/32)** | 0.867 | 0.833 | **0.781** | **0.806** | 4 |
 
 All five refused all 8 questions that the contract does not answer. Retrieval is the same for every model: recall@3 0.906, MRR@5 0.801. Each metric is defined in [evaluation.md](evaluation.md).
