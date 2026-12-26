@@ -76,7 +76,9 @@ pdf-rag-mvp/
 ├── reranker.py                # cross-encoder reranking
 ├── generator.py               # LLM answer generation via Ollama
 ├── pipeline.py                # orchestrates the full flow (CLI)
-├── evaluation.py               # retrieval/answer evaluation
+├── evaluation.py               # scores retrieval, answers and citations
+├── eval/                      # test questions and saved results
+├── tests/                     # tests for the scoring code
 ├── app.py                    # Streamlit UI
 └── requirements.txt
 ```
@@ -114,6 +116,10 @@ streamlit run app.py
 ## Example
 
 Ask a question in plain English (e.g. *"What is the defects notification period?"* or *"What is the penalty for late payment?"*), and the system returns a concise, grounded answer along with the source page and the underlying contract text it was drawn from — so every answer can be traced back and verified.
+
+## Evaluation
+
+`python evaluation.py` scores the pipeline on 40 questions about the sample contract: retrieval, answers, citations, and refusing when the contract has no answer. Method, baseline scores and findings: [docs/evaluation.md](docs/evaluation.md).
 
 ## Known Limitations
 

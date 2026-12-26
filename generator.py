@@ -1,11 +1,17 @@
+import os
+
 import ollama
 
 
+# Any model pulled in Ollama works: set OLLAMA_MODEL to try another one.
+DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 
-# Generate Answer using Ollama (Llama 3.2 1B)
 
 
-def generate_answer(question, reranked_results):
+# Generate Answer using Ollama
+
+
+def generate_answer(question, reranked_results, model=DEFAULT_MODEL):
 
     # --------------------------------------------------------
     # Build context from RERANKED results 
@@ -56,7 +62,7 @@ Direct answer:"""
     # --------------------------------------------------------
 
     response = ollama.generate(
-        model="llama3.2:1b",
+        model=model,
         prompt=prompt,
         options={"temperature": 0}
     )

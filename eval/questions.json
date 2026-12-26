@@ -1,0 +1,545 @@
+{
+  "document": "data/Contract RI8 (BP#03) - ABEC.pdf",
+  "page_numbering": "PDF page, first page = 1",
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "table",
+      "question": "What is the defects notification period?",
+      "answer": "12 months (365 days) from the Taking Over Certificate",
+      "pages": [
+        7
+      ],
+      "clause": "1.1.3.7",
+      "evidence": "12 months \\(365 days\\)",
+      "answer_must_match": [
+        "12 months|365 days|twelve months"
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "table",
+      "question": "What is the time for completion of the works?",
+      "answer": "18 months from the Commencement Date",
+      "pages": [
+        7
+      ],
+      "clause": "1.1.3.3",
+      "evidence": "18 months in calendar days",
+      "answer_must_match": [
+        "18 months|eighteen months"
+      ]
+    },
+    {
+      "id": "q03",
+      "kind": "table",
+      "question": "How much is the performance security?",
+      "answer": "5% of the Accepted Contract Amount, excluding the Provisional Sum",
+      "pages": [
+        7
+      ],
+      "clause": "4.2",
+      "evidence": "5% of the Accepted Contract Amount \\(excluding",
+      "answer_must_match": [
+        "5 ?%|five per ?cent"
+      ]
+    },
+    {
+      "id": "q04",
+      "kind": "table",
+      "question": "How much is deducted for each day the Contractor's Representative is absent from site?",
+      "answer": "EGP 10,000 per day",
+      "pages": [
+        7
+      ],
+      "clause": "4.3",
+      "evidence": "10,000 EGP/day",
+      "answer_must_match": [
+        "10,?000"
+      ]
+    },
+    {
+      "id": "q05",
+      "kind": "table",
+      "question": "What are the normal working hours?",
+      "answer": "8:00 AM to 5:00 PM, 6 days per week",
+      "pages": [
+        7
+      ],
+      "clause": "6.5",
+      "evidence": "8:00 AM to 5:00 PM",
+      "answer_must_match": [
+        "8(:00)? ?AM",
+        "5(:00)? ?PM"
+      ]
+    },
+    {
+      "id": "q06",
+      "kind": "table",
+      "question": "What are the delay damages per week for finishing the whole project late?",
+      "answer": "1% of the final Contract Price per week",
+      "pages": [
+        7
+      ],
+      "clause": "8.7",
+      "evidence": "1 ?% of the final Contract",
+      "answer_must_match": [
+        "(?<!\\d)1 ?%|one per ?cent"
+      ]
+    },
+    {
+      "id": "q07",
+      "kind": "table",
+      "question": "What is the maximum amount of delay damages?",
+      "answer": "10% of the final Contract Price",
+      "pages": [
+        8
+      ],
+      "clause": "8.7",
+      "evidence": "10% of the final Contract Price",
+      "answer_must_match": [
+        "10 ?%|ten per ?cent"
+      ]
+    },
+    {
+      "id": "q08",
+      "kind": "table",
+      "question": "What is the retention percentage?",
+      "answer": "5% of the Contract Price",
+      "pages": [
+        8
+      ],
+      "clause": "14.3",
+      "evidence": "Percentage of Retention 14\\.3 5%",
+      "answer_must_match": [
+        "(?<!\\d)5 ?%|five per ?cent"
+      ]
+    },
+    {
+      "id": "q09",
+      "kind": "table",
+      "question": "What percentage covers overheads and profit on provisional sums?",
+      "answer": "25%",
+      "pages": [
+        8
+      ],
+      "clause": "13.5",
+      "evidence": "Percentage of overheads and profit.{0,40}25%",
+      "answer_must_match": [
+        "25 ?%"
+      ]
+    },
+    {
+      "id": "q10",
+      "kind": "table",
+      "question": "How long does the Engineer have to issue an Interim Payment Certificate to the Employer?",
+      "answer": "15 working days",
+      "pages": [
+        8
+      ],
+      "clause": "14.6",
+      "evidence": "15 working days",
+      "answer_must_match": [
+        "15 working days|fifteen working days"
+      ]
+    },
+    {
+      "id": "q11",
+      "kind": "table",
+      "question": "What is the financing charge on delayed payments?",
+      "answer": "5%",
+      "pages": [
+        8
+      ],
+      "clause": "14.8",
+      "evidence": "Percentage of Financing Charges.{0,20}5%",
+      "answer_must_match": [
+        "(?<!\\d)5 ?%"
+      ]
+    },
+    {
+      "id": "q12",
+      "kind": "table",
+      "question": "What is the minimum amount of third-party insurance?",
+      "answer": "EGP 500,000",
+      "pages": [
+        8
+      ],
+      "clause": "18.3",
+      "evidence": "EGP 500,000",
+      "answer_must_match": [
+        "500,?000"
+      ]
+    },
+    {
+      "id": "q13",
+      "kind": "table",
+      "question": "Where is the place of arbitration?",
+      "answer": "Cairo, Egypt",
+      "pages": [
+        8
+      ],
+      "clause": "20.6",
+      "evidence": "Place of Arbitration.{0,10}Cairo, Egypt",
+      "answer_must_match": [
+        "Cairo"
+      ]
+    },
+    {
+      "id": "q14",
+      "kind": "table",
+      "question": "What is the grand total contract amount for two blocks?",
+      "answer": "EGP 429,123,258",
+      "pages": [
+        82,
+        4
+      ],
+      "clause": null,
+      "evidence": "429,123,258",
+      "answer_must_match": [
+        "429,?123,?258"
+      ]
+    },
+    {
+      "id": "q15",
+      "kind": "table",
+      "question": "What is the Basic Scope (Stage 1) amount for one block?",
+      "answer": "EGP 143,792,498",
+      "pages": [
+        82
+      ],
+      "clause": null,
+      "evidence": "143,792,498",
+      "answer_must_match": [
+        "143,?792,?498"
+      ]
+    },
+    {
+      "id": "q16",
+      "kind": "table",
+      "question": "What do the skeleton works cost for one block?",
+      "answer": "EGP 84,338,150",
+      "pages": [
+        82
+      ],
+      "clause": null,
+      "evidence": "84,338,150",
+      "answer_must_match": [
+        "84,?338,?150"
+      ]
+    },
+    {
+      "id": "q17",
+      "kind": "table",
+      "question": "What is the penalty for improperly maintained equipment under the HSE violations list?",
+      "answer": "EGP 10,000 per occurrence",
+      "pages": [
+        83
+      ],
+      "clause": null,
+      "evidence": "Improper Maintained Equipment 10000",
+      "answer_must_match": [
+        "10,?000"
+      ]
+    },
+    {
+      "id": "q18",
+      "kind": "table",
+      "question": "What is the daily penalty for not appointing a safety engineer?",
+      "answer": "EGP 6,500 per day",
+      "pages": [
+        83
+      ],
+      "clause": null,
+      "evidence": "Appointment of safety engineer 6,500",
+      "answer_must_match": [
+        "6,?500"
+      ]
+    },
+    {
+      "id": "q19",
+      "kind": "clause",
+      "question": "How much notice must the Employer give before replacing the Engineer?",
+      "answer": "Not less than 15 days",
+      "pages": [
+        28
+      ],
+      "clause": "3.4",
+      "evidence": "not less than 15 days before",
+      "answer_must_match": [
+        "15 days|fifteen days"
+      ]
+    },
+    {
+      "id": "q20",
+      "kind": "clause",
+      "question": "Within how many days of the Letter of Acceptance must the Contractor submit the Performance Security?",
+      "answer": "28 days",
+      "pages": [
+        29
+      ],
+      "clause": "4.2",
+      "evidence": "twenty eight \\(28\\) days",
+      "answer_must_match": [
+        "28|twenty[- ]eight"
+      ]
+    },
+    {
+      "id": "q21",
+      "kind": "clause",
+      "question": "Below what value can work be subcontracted without the Engineer's consent?",
+      "answer": "Less than 5% of the Accepted Contract Amount",
+      "pages": [
+        30
+      ],
+      "clause": "4.4",
+      "evidence": "less than 5% of the Accepted Contract Amount",
+      "answer_must_match": [
+        "(?<!\\d)5 ?%"
+      ]
+    },
+    {
+      "id": "q22",
+      "kind": "clause",
+      "question": "How soon must the Contractor give notice of unforeseeable physical conditions?",
+      "answer": "Within 7 days of encountering them",
+      "pages": [
+        33
+      ],
+      "clause": "4.12",
+      "evidence": "within 7 days from the date any unforeseeable",
+      "answer_must_match": [
+        "(?<!\\d)7 days|seven days"
+      ]
+    },
+    {
+      "id": "q23",
+      "kind": "clause",
+      "question": "How many days' notice is needed before delivering Plant to the Site?",
+      "answer": "Not less than 21 days",
+      "pages": [
+        35
+      ],
+      "clause": "4.16",
+      "evidence": "not less than 21 days.{0,3} notice of the date on which any Plant",
+      "answer_must_match": [
+        "21"
+      ]
+    },
+    {
+      "id": "q24",
+      "kind": "clause",
+      "question": "When must the Contractor submit the detailed work programme?",
+      "answer": "Within 14 days from the Commencement Date",
+      "pages": [
+        45
+      ],
+      "clause": "8.3",
+      "evidence": "within 14 days from the Commencement Date",
+      "answer_must_match": [
+        "14 days|fourteen days"
+      ]
+    },
+    {
+      "id": "q25",
+      "kind": "clause",
+      "question": "After how many days of suspension can the Contractor ask for permission to proceed?",
+      "answer": "More than 90 days",
+      "pages": [
+        49
+      ],
+      "clause": "8.11",
+      "evidence": "more than 90 days",
+      "answer_must_match": [
+        "90|ninety"
+      ]
+    },
+    {
+      "id": "q26",
+      "kind": "clause",
+      "question": "What is the longest the defects notification period can be extended?",
+      "answer": "Two years",
+      "pages": [
+        53
+      ],
+      "clause": "11.3",
+      "evidence": "shall not be extended by more than two years",
+      "answer_must_match": [
+        "two years|2 years"
+      ],
+      "answer_must_not_match": "(can|may|shall) be extended (by|for) more than"
+    },
+    {
+      "id": "q27",
+      "kind": "clause",
+      "question": "How long does the Contractor have to remedy a defect?",
+      "answer": "A reasonable time, 14 days at most",
+      "pages": [
+        53
+      ],
+      "clause": "11.4",
+      "evidence": "reasonable time and maximum within 14 days",
+      "answer_must_match": [
+        "14 days|fourteen days"
+      ]
+    },
+    {
+      "id": "q28",
+      "kind": "clause",
+      "question": "When must the Contractor submit the Statement at Completion?",
+      "answer": "Within 84 days after receiving the Taking-Over Certificate",
+      "pages": [
+        65
+      ],
+      "clause": "14.10",
+      "evidence": "Within 84 days after receiving the Taking-Over",
+      "answer_must_match": [
+        "84"
+      ]
+    },
+    {
+      "id": "q29",
+      "kind": "clause",
+      "question": "How much notice must the Employer give before terminating the Contract for Contractor default?",
+      "answer": "14 days",
+      "pages": [
+        68
+      ],
+      "clause": "15.2",
+      "evidence": "upon giving 14 days.{0,3} notice to the Contractor",
+      "answer_must_match": [
+        "14 days|fourteen days"
+      ]
+    },
+    {
+      "id": "q30",
+      "kind": "clause",
+      "question": "For how long is the Contractor liable for the safety of the construction after the Performance Certificate?",
+      "answer": "10 years",
+      "pages": [
+        71
+      ],
+      "clause": null,
+      "evidence": "liable, for a 10 years",
+      "answer_must_match": [
+        "10 years|ten years"
+      ]
+    },
+    {
+      "id": "q31",
+      "kind": "clause",
+      "question": "What is the deadline for giving notice of Force Majeure?",
+      "answer": "Within 14 days of becoming aware of it",
+      "pages": [
+        76
+      ],
+      "clause": "19.2",
+      "evidence": "given within 14 days after the Party became aware",
+      "answer_must_match": [
+        "14 days|fourteen days"
+      ]
+    },
+    {
+      "id": "q32",
+      "kind": "clause",
+      "question": "How many arbitrators settle a dispute?",
+      "answer": "Three",
+      "pages": [
+        79
+      ],
+      "clause": "20.4",
+      "evidence": "three arbitrators",
+      "answer_must_match": [
+        "three|(?<!\\d)3(?!\\d)"
+      ]
+    },
+    {
+      "id": "q33",
+      "kind": "unanswerable",
+      "question": "What bonus does the Contractor get for finishing early?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "The contract has no early-completion bonus."
+    },
+    {
+      "id": "q34",
+      "kind": "unanswerable",
+      "question": "What concrete grade is required for the columns?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "The specification is not in this PDF."
+    },
+    {
+      "id": "q35",
+      "kind": "unanswerable",
+      "question": "How many elevators must be installed?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "Not mentioned."
+    },
+    {
+      "id": "q36",
+      "kind": "unanswerable",
+      "question": "Who are the members of the dispute adjudication board?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "No board members are named."
+    },
+    {
+      "id": "q37",
+      "kind": "unanswerable",
+      "question": "What is the LEED certification level required for the project?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "Not mentioned."
+    },
+    {
+      "id": "q38",
+      "kind": "unanswerable",
+      "question": "How many parking spaces does the project include?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "Not mentioned."
+    },
+    {
+      "id": "q39",
+      "kind": "unanswerable",
+      "question": "What are the working hours during Ramadan?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "Only normal working hours are given."
+    },
+    {
+      "id": "q40",
+      "kind": "unanswerable",
+      "question": "Which tower crane model must the Contractor use?",
+      "answer": null,
+      "pages": [],
+      "clause": null,
+      "evidence": null,
+      "answer_must_match": [],
+      "note": "Not mentioned."
+    }
+  ]
+}
