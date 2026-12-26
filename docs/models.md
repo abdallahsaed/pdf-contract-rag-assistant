@@ -38,6 +38,21 @@ Memory is what Ollama reports with a 4096-token context.
 
 **`qwen3.5:4b`** is the careful alternative. Every answer it gave was correct, but it refused 8 questions it should have answered, and it needs almost all of a 4 GB GPU.
 
+## Running `llama3.2:3b` on a 4 GB GPU
+
+It ran out of memory on the Quadro M1200 before. The app now asks Ollama for a 2048-token context instead of 4096, because the longest possible prompt is about 800 tokens.
+
+| Setting | Memory loaded | First 40 questions | Held-out questions |
+|---|---|---|---|
+| Context 4096 | 2.9 GB | 28 / 32 | 17 / 22 |
+| Context 2048 | 2.7 GB | 28 / 32 | 17 / 22 |
+
+If it still does not fit, set `OLLAMA_GPU_LAYERS=18`. This keeps 18 of the 28 layers on the GPU and runs the rest on the CPU. By calculation the GPU part is then about 1.4 GB plus working memory. This was not measured on the M1200.
+
+The lighter fallback is `qwen3.5:2b` (1.8 GB), but it answers only 12 of the 22 held-out questions. See [heldout.md](heldout.md) for that test.
+
+Ollama supports the M1200 only with NVIDIA driver 570 or newer.
+
 ## Limits
 
 - 32 answerable questions is a small set. The gap between the top three models is only 2 answers, so it could be chance. The gap between them and the 1B model is clear.

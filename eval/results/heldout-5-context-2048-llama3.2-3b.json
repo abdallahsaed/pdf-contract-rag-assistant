@@ -1,0 +1,769 @@
+{
+  "model": "llama3.2:3b",
+  "summary": {
+    "retrieval_recall@1": {
+      "value": 0.909,
+      "count": "20/22"
+    },
+    "retrieval_recall@3": {
+      "value": 0.955,
+      "count": "21/22"
+    },
+    "retrieval_recall@5": {
+      "value": 0.955,
+      "count": "21/22"
+    },
+    "retrieval_recall_before_reranking": {
+      "value": 1.0,
+      "count": "22/22"
+    },
+    "retrieval_mrr@5": {
+      "value": 0.932
+    },
+    "answer_accuracy": {
+      "value": 0.773,
+      "count": "17/22"
+    },
+    "answer_precision": {
+      "value": 0.944,
+      "count": "17/18"
+    },
+    "citation_precision": {
+      "value": 0.944,
+      "count": "17/18"
+    },
+    "citation_recall": {
+      "value": 0.773,
+      "count": "17/22"
+    },
+    "citation_f1": {
+      "value": 0.85
+    },
+    "answer_and_citation_correct": {
+      "value": 0.773,
+      "count": "17/22"
+    },
+    "clause_accuracy": {
+      "value": 1.0,
+      "count": "14/14"
+    },
+    "refusal_accuracy": {
+      "value": 1.0,
+      "count": "6/6"
+    },
+    "wrong_answer_with_citation": {
+      "count": "1"
+    }
+  },
+  "rows": [
+    {
+      "id": "h01",
+      "kind": "table",
+      "question": "Which country's laws govern this contract?",
+      "expected": "The laws of Egypt",
+      "expected_pages": [
+        7,
+        22
+      ],
+      "retrieved_pages": [
+        22,
+        26,
+        7,
+        25,
+        40
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Laws prevailing in the Arab Republic of Egypt.",
+      "citation": {
+        "page": 22,
+        "clause": "1.4",
+        "quote": "1.4.2 The Contract shall be governed by, applied, construed and interpreted according to the Laws\nprevailing in the Arab Republic of Egypt.\n1.4.3 All correspondences arising in connection with the Contract shall be written and recorded in the"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 8.88
+    },
+    {
+      "id": "h02",
+      "kind": "table",
+      "question": "What profit percentage is added on top of Cost?",
+      "expected": "5% of the Cost",
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        8,
+        58,
+        56,
+        8
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "5% of the Cost.",
+      "citation": {
+        "page": 7,
+        "clause": "1.2",
+        "quote": "Percentage of Profit 1.2 5% of the Cost."
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "1.2",
+      "seconds": 3.58
+    },
+    {
+      "id": "h03",
+      "kind": "table",
+      "question": "What share of the Stage 2 (optional scope) amount is paid in advance?",
+      "expected": "10%",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        8,
+        82,
+        4,
+        61
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "10% of the Stage 2 (Optional scope) contract amount is paid in advance, 3 months before activating the stage “ 2nd & 3rd fix MEP & optional finishing “.",
+      "citation": {
+        "page": 8,
+        "clause": "14.2",
+        "quote": "10% of the Optional scope contract amount (Stage 2) - 3\nmonth in advance of activating the stage “ 2nd & 3rd fix MEP\n& optional finishing “"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "14.2",
+      "seconds": 10.35
+    },
+    {
+      "id": "h04",
+      "kind": "table",
+      "question": "How much insurance cover is required compared with the Accepted Contract Amount?",
+      "expected": "120% of the Accepted Contract Amount",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        33,
+        7,
+        73,
+        74
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The insurance cover required is 120% of the Accepted Contract Amount.",
+      "citation": {
+        "page": 8,
+        "clause": "18.2",
+        "quote": "Amount of Insurance 18.2 120% of the Accepted Contract Amount"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "18.2",
+      "seconds": 5.83
+    },
+    {
+      "id": "h05",
+      "kind": "table",
+      "question": "What fee applies to savings from value engineering?",
+      "expected": "5% of the saved cost",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        57,
+        57,
+        57,
+        62
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The fee is 5% of the saved cost.",
+      "citation": {
+        "page": 8,
+        "clause": "13.2",
+        "quote": "Value Engineering 13.2 The fee shall be 5% of saved cost"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "13.2",
+      "seconds": 5.55
+    },
+    {
+      "id": "h06",
+      "kind": "table",
+      "question": "How long does the Employer have to pay the final payment certificate?",
+      "expected": "45 working days",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        65,
+        8,
+        8,
+        66,
+        64
+      ],
+      "in_candidates": true,
+      "rank": 2,
+      "answer": "The Employer has 45 Working days to pay the final payment certificate.",
+      "citation": {
+        "page": 8,
+        "clause": "14.7",
+        "quote": "Period for the Employer’s payment of 14.7 45 Working days\nthe amount certified in the Final\nPayment Certificate"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "14.7",
+      "seconds": 5.24
+    },
+    {
+      "id": "h07",
+      "kind": "table",
+      "question": "What is the smallest interim payment certificate the Engineer has to issue?",
+      "expected": "50% of the monthly approved cash flow",
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        63,
+        63,
+        63,
+        66,
+        64
+      ],
+      "in_candidates": true,
+      "rank": null,
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": "14.6",
+      "seconds": 6.07
+    },
+    {
+      "id": "h08",
+      "kind": "table",
+      "question": "What do the finishes works in the basic scope cost for two blocks?",
+      "expected": "EGP 47,392,190",
+      "expected_pages": [
+        82
+      ],
+      "retrieved_pages": [
+        82,
+        8,
+        4,
+        4,
+        8
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Finishes Works in the Basic Scope cost 47,392,190 Egyptian Pounds for Two Blocks.",
+      "citation": {
+        "page": 82,
+        "clause": "",
+        "quote": "Finishes Works 23,696,095 47,392,190\nBasic Scope\nMEP 1st Fix 35,758,253 71,516,506"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 8.46
+    },
+    {
+      "id": "h09",
+      "kind": "table",
+      "question": "What is the total optional amount for one block?",
+      "expected": "EGP 70,769,131",
+      "expected_pages": [
+        82
+      ],
+      "retrieved_pages": [
+        82,
+        8,
+        4,
+        76,
+        76
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The total Optional scope (MEP 2nd & 3rd Fix) for one block is 75,083,061.",
+      "citation": {
+        "page": 82,
+        "clause": "",
+        "quote": "MEP 2nd&3rd Fix 37,541,530 75,083,061\n1- (MEP 2nd&3rd Fix) 37,541,530 75,083,061\nOptional Scope"
+      },
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": null,
+      "seconds": 5.72
+    },
+    {
+      "id": "h10",
+      "kind": "table",
+      "question": "How much is the fine for each incident of failing to protect the environment?",
+      "expected": "EGP 6,500",
+      "expected_pages": [
+        83
+      ],
+      "retrieved_pages": [
+        83,
+        35,
+        83,
+        36,
+        40
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The fine for each incident of failing to protect the environment is 6,500/-",
+      "citation": {
+        "page": 83,
+        "clause": "",
+        "quote": "Protection of completed work 3,000/- For any violation\nProtection of environment 6,500/- For each incident\nNot removing the wastes of cle7aning the 6,000 Daily"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": null,
+      "seconds": 7.15
+    },
+    {
+      "id": "h11",
+      "kind": "clause",
+      "question": "If the Engineer rejects the proposed Contractor's Representative, how soon must another person be proposed?",
+      "expected": "Within 7 days",
+      "expected_pages": [
+        30
+      ],
+      "retrieved_pages": [
+        30,
+        57,
+        78,
+        30,
+        28
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": "4.3",
+      "seconds": 6.97
+    },
+    {
+      "id": "h12",
+      "kind": "clause",
+      "question": "If a subcontractor turns out to be incapable, how long does the Contractor have to suggest replacements?",
+      "expected": "14 days",
+      "expected_pages": [
+        30
+      ],
+      "retrieved_pages": [
+        30,
+        30,
+        31,
+        53,
+        50
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor has 14 days to put forward names of alternative Subcontractors.",
+      "citation": {
+        "page": 30,
+        "clause": "4.4",
+        "quote": "(f) If, in the opinion of the Engineer, a designated Subcontractor is incapable of carrying out the\nWorks to the standard required by the Contract Documents, the Contractor shall, within a period\nof 14 days, put forward names of alternative Subcontractors. No extensions of time claims or"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.4",
+      "seconds": 9.8
+    },
+    {
+      "id": "h13",
+      "kind": "clause",
+      "question": "When is each monthly progress report due?",
+      "expected": "Within 5 days after the end of the period it covers",
+      "expected_pages": [
+        36
+      ],
+      "retrieved_pages": [
+        36,
+        37,
+        61,
+        46,
+        37
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "Each monthly progress report is due within 5 days after the last day of the period to which it relates.",
+      "citation": {
+        "page": 36,
+        "clause": "4.21",
+        "quote": "Monthly progress reports shall be prepared by the Contractor and submitted to the Engineer in Three\ncopies. The first report shall cover the period up to the end of the first calendar month following the\nCommencement Date. Reports shall be submitted monthly thereafter, each within 5 days after the last"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.21",
+      "seconds": 8.09
+    },
+    {
+      "id": "h14",
+      "kind": "clause",
+      "question": "How fast must the Contractor report a shortage or defect in free-issue materials?",
+      "expected": "Within 3 days",
+      "expected_pages": [
+        36
+      ],
+      "retrieved_pages": [
+        36,
+        36,
+        45,
+        53,
+        72
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor shall within 3 days give notice to the Engineer of any shortage, defect or default in these materials.",
+      "citation": {
+        "page": 36,
+        "clause": "4.20",
+        "quote": "specified in the Contract. The Contractor shall then visually inspect them, and shall within 3 days give\nnotice to the Engineer of any shortage, defect or default in these materials. Unless otherwise agreed by\nboth parties, the Employer shall within a reasonable timeframe rectify the notified shortage, defect or"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.20",
+      "seconds": 9.73
+    },
+    {
+      "id": "h15",
+      "kind": "clause",
+      "question": "How much warning must the Engineer give before attending tests?",
+      "expected": "Not less than 24 hours",
+      "expected_pages": [
+        43
+      ],
+      "retrieved_pages": [
+        43,
+        52,
+        50,
+        54,
+        50
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Engineer shall give the Contractor not less than 24 hours’ notice of the Engineer’s intention to attend the tests.",
+      "citation": {
+        "page": 43,
+        "clause": "7.4",
+        "quote": "The Engineer shall give the Contractor not less than 24 hours’ notice of the Engineer’s intention to\nattend the tests. If the Engineer does not attend at the time and place agreed, the Contractor may\nproceed with the tests, unless otherwise instructed by the Engineer, and the tests shall then be deemed"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "7.4",
+      "seconds": 13.35
+    },
+    {
+      "id": "h16",
+      "kind": "clause",
+      "question": "How long does the Contractor have to produce a recovery programme once asked?",
+      "expected": "14 days",
+      "expected_pages": [
+        46
+      ],
+      "retrieved_pages": [
+        46,
+        46,
+        45,
+        48,
+        48
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor has 14 days to produce a recovery programme once asked by the Engineer.",
+      "citation": {
+        "page": 46,
+        "clause": "8.3",
+        "quote": "consideration of the Engineer), the Contractor shall produce, within 14 days of being so requested by\nthe Engineer, a recovery programme showing the actions and modifications to the approved\nprogramme necessary to ensure completion of the Works in accordance with Sub-clause 8.3"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "8.3",
+      "seconds": 7.27
+    },
+    {
+      "id": "h17",
+      "kind": "clause",
+      "question": "How many copies of the as-built drawings must be handed over before the Taking-Over Certificate?",
+      "expected": "Six copies and two sets on CD",
+      "expected_pages": [
+        51
+      ],
+      "retrieved_pages": [
+        51,
+        65,
+        42,
+        51,
+        23
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": "10.1",
+      "seconds": 5.13
+    },
+    {
+      "id": "h18",
+      "kind": "clause",
+      "question": "What percentage is added to direct cost when a new rate has to be built up from cost?",
+      "expected": "25%",
+      "expected_pages": [
+        56
+      ],
+      "retrieved_pages": [
+        56,
+        56,
+        7,
+        58,
+        34
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "25% of the Contractor's substantiated direct cost.",
+      "citation": {
+        "page": 56,
+        "clause": "12.3",
+        "quote": "applicable. If no rates or prices are relevant for the derivation of a new rate or price, it shall be derived\nfrom the reasonable cost of executing the work, in addition to 25% of the Contractor’s substantiated\ndirect cost. The 25% shall include Contractor’s indirect costs, overheads, profit, all taxes, income taxes,"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "12.3",
+      "seconds": 6.56
+    },
+    {
+      "id": "h19",
+      "kind": "clause",
+      "question": "What is the deadline for the draft final statement?",
+      "expected": "56 days after receiving the Performance Certificate",
+      "expected_pages": [
+        65
+      ],
+      "retrieved_pages": [
+        65,
+        65,
+        65,
+        66,
+        18
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The deadline for the draft final statement is within 56 days after receiving the Performance Certificate.",
+      "citation": {
+        "page": 65,
+        "clause": "14.11",
+        "quote": "Within 56 days after receiving the Performance Certificate, the Contractor shall submit, to the Engineer,\nsix copies of a draft final statement with supporting documents showing in detail in a form approved by\nthe Engineer:"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "14.11",
+      "seconds": 7.22
+    },
+    {
+      "id": "h20",
+      "kind": "clause",
+      "question": "How many consecutive days of Force Majeure allow a party to terminate?",
+      "expected": "84 days",
+      "expected_pages": [
+        76
+      ],
+      "retrieved_pages": [
+        76,
+        76,
+        76,
+        77,
+        75
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": false,
+      "citation_correct": false,
+      "expected_clause": "19.6",
+      "seconds": 6.31
+    },
+    {
+      "id": "h21",
+      "kind": "clause",
+      "question": "When can arbitration start if the parties have not settled amicably?",
+      "expected": "On or after the 56th day after the notice of dissatisfaction",
+      "expected_pages": [
+        79
+      ],
+      "retrieved_pages": [
+        79,
+        79,
+        80,
+        79,
+        80
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "Arbitration can start on or after the fifty-sixth day after the day on which notice of dissatisfaction was given.",
+      "citation": {
+        "page": 79,
+        "clause": "20.3",
+        "quote": "attempt to settle the dispute amicably before the commencement of arbitration. However, unless both\nParties agree otherwise, arbitration may be commenced on or after the fifty-sixth day after the day on\nwhich notice of dissatisfaction was given, even if no attempt at amicable settlement has been made"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "20.3",
+      "seconds": 9.07
+    },
+    {
+      "id": "h22",
+      "kind": "clause",
+      "question": "Can the Contractor subcontract the entire Works?",
+      "expected": "No",
+      "expected_pages": [
+        30
+      ],
+      "retrieved_pages": [
+        30,
+        31,
+        68,
+        39,
+        30
+      ],
+      "in_candidates": true,
+      "rank": 1,
+      "answer": "The Contractor shall not subcontract the whole of the Works.",
+      "citation": {
+        "page": 30,
+        "clause": "4.4",
+        "quote": "The Contractor shall not subcontract the whole of the Works.\nThe Contractor shall be responsible for the acts or defaults of any Subcontractor, his agents or\nemployees, as if they were the acts or defaults of the Contractor:"
+      },
+      "answer_correct": true,
+      "citation_correct": true,
+      "expected_clause": "4.4",
+      "seconds": 6.97
+    },
+    {
+      "id": "h23",
+      "kind": "unanswerable",
+      "question": "How many floors does each block have?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        82,
+        1,
+        63,
+        39,
+        43
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 4.72
+    },
+    {
+      "id": "h24",
+      "kind": "unanswerable",
+      "question": "What is the yearly price escalation percentage?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        8,
+        7,
+        8,
+        7,
+        8
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 2.89
+    },
+    {
+      "id": "h25",
+      "kind": "unanswerable",
+      "question": "Which bank issues the Contractor's performance cheque?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        29,
+        60,
+        60,
+        60,
+        54
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 9.7
+    },
+    {
+      "id": "h26",
+      "kind": "unanswerable",
+      "question": "What is the maximum noise level allowed on site?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        35,
+        37,
+        38,
+        42,
+        83
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 3.78
+    },
+    {
+      "id": "h27",
+      "kind": "unanswerable",
+      "question": "Which software must be used for the work programme?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        46,
+        24,
+        45,
+        46,
+        45
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 8.16
+    },
+    {
+      "id": "h28",
+      "kind": "unanswerable",
+      "question": "What is the Engineer's phone number?",
+      "expected": null,
+      "expected_pages": [],
+      "retrieved_pages": [
+        7,
+        21,
+        78,
+        80,
+        28
+      ],
+      "answer": "The answer is not available in the provided context.",
+      "citation": null,
+      "answer_correct": true,
+      "seconds": 4.84
+    }
+  ]
+}

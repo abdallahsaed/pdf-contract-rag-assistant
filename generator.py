@@ -10,6 +10,15 @@ from reranker import model as cross_encoder
 # Any model pulled in Ollama works: set OLLAMA_MODEL to try another one.
 DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 
+# 3 chunks and the prompt need about 800 tokens at most. A context of 2048
+# is enough and uses less GPU memory than Ollama's default of 4096.
+OPTIONS = {"temperature": 0, "num_ctx": 2048, "num_predict": 300}
+
+# If the model still does not fit, set how many of its layers go on the GPU.
+# The rest run on the CPU, which is slower.
+if os.getenv("OLLAMA_GPU_LAYERS"):
+    OPTIONS["num_gpu"] = int(os.environ["OLLAMA_GPU_LAYERS"])
+
 
 
 # Generate Answer using Ollama
@@ -72,7 +81,7 @@ Direct answer:"""
         model=model,
         prompt=prompt,
         think=False,  # answer directly; ignored by models that cannot think
-        options={"temperature": 0, "num_ctx": 4096}  # fits a 4 GB GPU
+        options=OPTIONS
     )
 
     answer = response["response"].strip()
