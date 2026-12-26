@@ -3,6 +3,7 @@ from retriever import load_vectorstore, search as dense_search
 from bm25_retriever import load_documents, build_bm25, search as bm25_search
 from hybrid_retriever import reciprocal_rank_fusion
 from reranker import rerank
+from citations import is_refusal
 from generator import generate_answer
 
 
@@ -52,7 +53,16 @@ if st.button("Ask") and query:
     st.subheader("Answer")
     st.write(result["answer"])
 
-    st.caption(f"Source: page {result['page']}")
+    citation = result["citation"]
 
-    with st.expander("View reference text (Evidence)"):
-        st.write(result["evidence"])
+    if citation:
+        clause = f"Clause {citation['clause']}, " if citation["clause"] else ""
+        st.success(f"Source: {clause}page {citation['page']} of the PDF")
+        st.text(citation["quote"])
+        with st.expander("View the surrounding text"):
+            st.text(citation["context"])
+    elif not is_refusal(result["answer"]):
+        st.warning(
+            "Not verified: no text in the contract was found that supports "
+            "this answer. Check the contract before using it."
+        )

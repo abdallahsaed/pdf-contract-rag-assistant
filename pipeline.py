@@ -17,6 +17,8 @@ from reranker import rerank
 
 from generator import generate_answer
 
+from citations import is_refusal
+
 
 # ============================================================
 # Helper Functions
@@ -252,14 +254,24 @@ print(
 )
 
 
-print(
-    f"\nSource Page:\n{result['page']}"
-)
+citation = result["citation"]
 
+if citation:
 
-print(
-    f"\nEvidence:\n{result['evidence']}"
-)
+    print(
+        f"\nSource:\nPage {citation['page']}, "
+        f"clause {citation['clause'] or 'none'}"
+    )
+
+    print(
+        f"\nQuote:\n{citation['quote']}"
+    )
+
+elif not is_refusal(result["answer"]):
+
+    print(
+        "\nNot verified: no supporting text was found for this answer."
+    )
 
 
 print(

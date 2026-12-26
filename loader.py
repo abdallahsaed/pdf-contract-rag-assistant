@@ -25,12 +25,12 @@ def load_pdf(file_path: str):
     Returns:
         list of Document objects, each containing:
             - page_content: the page's raw extracted text
-            - metadata: data such as page number and file name
+            - metadata: page number (first page = 1) and file name
     """
     documents = []
 
     with pdfplumber.open(file_path) as pdf:
-        for page_number, page in enumerate(pdf.pages):
+        for page_number, page in enumerate(pdf.pages, start=1):
             page_text = page.extract_text() or ""
             documents.append(
                 Document(

@@ -26,6 +26,10 @@ def build_vectorstore(chunks, persist_directory: str = "chroma_db"):
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
 
+    # Start clean: from_documents() adds to an existing collection, so
+    # running this twice would store every chunk twice.
+    Chroma(persist_directory=persist_directory).delete_collection()
+
     vectorstore = Chroma.from_documents(
         documents=chunks,
         embedding=embedding_model,

@@ -1,32 +1,41 @@
+import os
+
 import ollama
 
+from citations import cite
+from reranker import model as cross_encoder
 
 
-# Generate Answer using Ollama (Llama 3.2 1B)
+# Any model pulled in Ollama works: set OLLAMA_MODEL to try another one.
+DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 
 
-def generate_answer(question, reranked_results):
+
+# Generate Answer using Ollama
+
+
+def generate_answer(question, reranked_results, model=DEFAULT_MODEL):
 
     # --------------------------------------------------------
     # Build context from RERANKED results 
     # --------------------------------------------------------
 
-    context_parts = []
-    source_pages = []
+    sources = []
 
     for document, score in reranked_results[:3]:
 
         if isinstance(document, dict):
-            text = document["text"]
-            page = document["metadata"].get("page", "?")
+            text, metadata = document["text"], document["metadata"]
         else:
-            text = document.page_content
-            page = document.metadata.get("page", "?")
+            text, metadata = document.page_content, document.metadata
 
-        context_parts.append(text)
-        source_pages.append(str(page))
+        sources.append({
+            "text": text,
+            "page": metadata["page"],
+            "clause": metadata["clause"],
+        })
 
-    context = "\n\n".join(context_parts)
+    context = "\n\n".join(source["text"] for source in sources)
 
     # --------------------------------------------------------
     # Prompt (generic — no document-specific examples or values)
@@ -56,7 +65,7 @@ Direct answer:"""
     # --------------------------------------------------------
 
     response = ollama.generate(
-        model="llama3.2:1b",
+        model=model,
         prompt=prompt,
         options={"temperature": 0}
     )
@@ -64,11 +73,11 @@ Direct answer:"""
     answer = response["response"].strip()
 
     # --------------------------------------------------------
-    # Return result
+    # Return result. citation is None when the answer is a refusal
+    # or when no text in the context supports it.
     # --------------------------------------------------------
 
     return {
         "answer": answer,
-        "page": source_pages[0] if source_pages else "?",
-        "evidence": context_parts[0] if context_parts else ""
+        "citation": cite(question, answer, sources, cross_encoder.predict),
     }

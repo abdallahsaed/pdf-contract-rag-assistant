@@ -1,0 +1,55 @@
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from evaluation import first_hit, is_correct_answer, is_correct_citation, summarize
+
+QUESTIONS = json.loads((ROOT / "eval/questions.json").read_text(encoding="utf-8"))["questions"]
+RETENTION = next(q for q in QUESTIONS if "retention" in q["question"])
+MISSING = next(q for q in QUESTIONS if q["kind"] == "unanswerable")
+REFUSAL = "The answer is not available in the provided context."
+
+
+def test_expected_answers_pass_their_own_check():
+    for q in QUESTIONS:
+        re.compile(q["evidence"] or "")
+        assert is_correct_answer(q, q["answer"] or REFUSAL), q["id"]
+
+
+def test_wrong_or_refused_answer_fails():
+    assert not is_correct_answer(RETENTION, "The retention is 10%.")
+    assert not is_correct_answer(RETENTION, "The retention is 15%.")
+    assert not is_correct_answer(RETENTION, REFUSAL)
+
+
+def test_reversed_meaning_fails():
+    q = next(q for q in QUESTIONS if q.get("answer_must_not_match"))
+    assert is_correct_answer(q, "It cannot be extended by more than two years.")
+    assert not is_correct_answer(q, "It can be extended by more than two years.")
+
+
+def test_unanswerable_question_needs_a_refusal():
+    assert is_correct_answer(MISSING, REFUSAL)
+    assert is_correct_answer(MISSING, "This is not explicitly stated in the context.")
+    assert not is_correct_answer(MISSING, "The bonus is 5%.")
+
+
+def test_citation_needs_both_the_right_page_and_the_right_text():
+    text = "Percentage of Retention 14.3 5% of the Contract Price."
+    assert is_correct_citation(RETENTION, {"page": 8, "quote": text})
+    assert not is_correct_citation(RETENTION, {"page": 7, "quote": text})
+    assert not is_correct_citation(RETENTION, {"page": 8, "quote": "Some other clause"})
+    assert not is_correct_citation(RETENTION, None)
+
+
+def test_first_hit_and_summary():
+    good = ("Percentage of Retention 14.3\n5% of the Contract Price.", 8)
+    assert first_hit(RETENTION, [("other", 8), good]) == 2
+    assert first_hit(RETENTION, [("other", 8)]) is None
+    summary = summarize([{"kind": "table", "in_candidates": True, "rank": 2}])
+    assert summary["evidence_ranked_first"] == {"passed": 0, "total": 1}
+    assert summary["evidence_in_llm_context"] == {"passed": 1, "total": 1}

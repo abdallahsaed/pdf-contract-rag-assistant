@@ -11,7 +11,25 @@ Why do we chunk in the first place?
   accuracy, but if too small it can lose the context around a sentence.
 """
 
+import re
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+# "8.7 Delay Damages" starts a clause. "SECTION 2" or "Annex I" ends the last one.
+CLAUSE_HEADING = re.compile(r"^\\?(\d{1,2}\.\d{1,2}) +[A-Z][^.;:]{2,80}$")
+NEW_PART = re.compile(r"^(SECTION|Section|ANNEX|Annex) +[\dIVX]+(\.\d+)?\b")
+
+
+def clause_after(text, clause=None):
+    """The clause number in force at the end of `text` (None if there is none)."""
+    for line in text.split("\n"):
+        heading = CLAUSE_HEADING.match(line.strip())
+        if heading:
+            clause = heading.group(1)
+        elif NEW_PART.match(line.strip()):
+            clause = None
+    return clause
 
 
 def chunk_text(documents, chunk_size: int = 800, chunk_overlap: int = 100):
@@ -26,11 +44,13 @@ def chunk_text(documents, chunk_size: int = 800, chunk_overlap: int = 100):
                        (so information isn't cut in half between chunks)
 
     Returns:
-        list of chunked Document objects
+        list of chunked Document objects. metadata["clause"] is the clause
+        each chunk starts in ("" if none), used for citations.
     """
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
+        add_start_index=True,
         separators=["\n\n", "\n", ". ", " ", ""],
         # Order matters: it first tries to split at a paragraph break,
         # then a line break, then a sentence, and so on down to the
@@ -38,6 +58,19 @@ def chunk_text(documents, chunk_size: int = 800, chunk_overlap: int = 100):
     )
 
     chunks = splitter.split_documents(documents)
+
+    # A clause often continues on the next page, so carry it across pages
+    pages = {}
+    clause = None
+    for document in documents:
+        pages[document.metadata["page"]] = (document.page_content, clause)
+        clause = clause_after(document.page_content, clause)
+
+    for chunk in chunks:
+        page_text, clause = pages[chunk.metadata["page"]]
+        start = chunk.metadata["start_index"]
+        chunk.metadata["clause"] = clause_after(page_text[:start], clause) or ""
+
     return chunks
 
 
