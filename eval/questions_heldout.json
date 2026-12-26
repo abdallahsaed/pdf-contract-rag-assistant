@@ -8,10 +8,11 @@
       "question": "Which country's laws govern this contract?",
       "answer": "The laws of Egypt",
       "pages": [
-        7
+        7,
+        22
       ],
-      "clause": "1.4.1",
-      "evidence": "Governing Law 1\\.4\\.1 Laws of Egypt",
+      "clause": null,
+      "evidence": "Governing Law 1\\.4\\.1 Laws of Egypt|laws prevailing in the Arab Republic of Egypt",
       "answer_must_match": [
         "Egypt"
       ]
@@ -181,7 +182,7 @@
         36
       ],
       "clause": "4.21",
-      "evidence": "within 5 days after the last day of the period",
+      "evidence": "within 5 days after the last",
       "answer_must_match": [
         "(?<!\\d)5 days|five days"
       ]

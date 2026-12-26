@@ -123,7 +123,7 @@ Ask a question in plain English (e.g. *"What is the defects notification period?
 
 ## Evaluation
 
-`python evaluation.py` scores the pipeline on 40 questions about the sample contract: retrieval, answers, citations, and refusing when the contract has no answer. Method, baseline scores and findings: [docs/evaluation.md](docs/evaluation.md).
+`python evaluation.py` scores the pipeline on 40 questions about the sample contract: retrieval, answers, citations, and refusing when the contract has no answer. Method, baseline scores and findings: [docs/evaluation.md](docs/evaluation.md). Scores on 28 held-out questions: [docs/heldout.md](docs/heldout.md).
 
 ## Known Limitations
 

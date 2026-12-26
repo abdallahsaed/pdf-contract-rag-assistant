@@ -76,12 +76,15 @@ Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/resu
 | 3. [Model comparison](models.md), `llama3.2:3b` | 0.812 | 0.833 | 0.781 | 0.806 |
 | 4. [Chunking by clause and row](chunking.md), `llama3.2:3b` | **0.875** | **0.966** | **0.875** | **0.918** |
 
+These 40 questions were used while improving the system. For an unbiased score, see the [held-out test](heldout.md): `llama3.2:3b` gets 0.773 answer accuracy and 0.850 citation F1.
+
 ## Run it
 
 ```
 python evaluation.py                    # default model
 python evaluation.py --model <name>     # any model pulled in Ollama
 python evaluation.py --retrieval-only   # no Ollama needed
+python evaluation.py --heldout          # the 28 held-out questions
 python evaluation.py --rescore          # recompute metrics of saved results
 pip install pytest && python -m pytest tests   # checks the scoring code
 ```
@@ -90,4 +93,4 @@ pip install pytest && python -m pytest tests   # checks the scoring code
 
 - One contract and 40 questions, so a change of one or two answers is not meaningful.
 - Scoring uses text patterns. Read the saved answers as well as the score.
-- If the model is fine-tuned later, these questions must stay out of the training data.
+- If the model is fine-tuned later, both question sets must stay out of the training data.

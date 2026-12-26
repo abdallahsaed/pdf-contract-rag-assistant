@@ -34,7 +34,7 @@ Better search was not enough by itself. With steps 1 to 4 only, `llama3.2:3b` go
 
 ## Limits
 
-- Step 5 was added after looking at mistakes on these same 40 questions, so the scores may be a little optimistic. New questions would confirm them.
+- Step 5 was added after looking at mistakes on these same 40 questions, so these scores are optimistic. On 28 [held-out questions](heldout.md), `llama3.2:3b` gave the same number of correct answers before and after (17 of 22).
 - Clause headings must look like `8.7 Delay Damages`. A contract with another style falls back to splitting by length.
 - The price table is still read as plain text. `llama3.2:3b` takes the "Two Blocks" value for one block in one question.
 
