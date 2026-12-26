@@ -8,10 +8,18 @@ sys.path.insert(0, str(ROOT))
 
 from evaluation import first_hit, is_correct_answer, is_correct_citation, summarize
 
-QUESTIONS = json.loads((ROOT / "eval/questions.json").read_text(encoding="utf-8"))["questions"]
+QUESTIONS = [
+    question
+    for name in ("questions.json", "questions_heldout.json")
+    for question in json.loads((ROOT / "eval" / name).read_text(encoding="utf-8"))["questions"]
+]
 RETENTION = next(q for q in QUESTIONS if "retention" in q["question"])
 MISSING = next(q for q in QUESTIONS if q["kind"] == "unanswerable")
 REFUSAL = "The answer is not available in the provided context."
+
+
+def test_question_ids_are_unique():
+    assert len({q["id"] for q in QUESTIONS}) == len(QUESTIONS)
 
 
 def test_expected_answers_pass_their_own_check():

@@ -5,6 +5,7 @@ Scores the full pipeline (retrieval, answer, citation) on eval/questions.json.
     python evaluation.py                       # default Ollama model
     python evaluation.py --model qwen3:4b      # compare another model
     python evaluation.py --retrieval-only      # no Ollama needed
+    python evaluation.py --heldout             # questions never used for tuning
     python evaluation.py --rescore             # recompute saved results
 
 Scoring is rule-based (regular expressions), so the same output always gets
@@ -20,6 +21,7 @@ from pathlib import Path
 from citations import is_refusal
 
 QUESTIONS_PATH = Path("eval/questions.json")
+HELDOUT_PATH = Path("eval/questions_heldout.json")
 RESULTS_DIR = Path("eval/results")
 CONTEXT_SIZE = 3  # generator.py passes the top 3 chunks to the LLM
 
@@ -182,9 +184,13 @@ def print_summary(summary):
         print(f"{metric:36} {value:>6}  {score.get('count', '')}")
 
 
-def rescore(questions):
+def load_questions(path):
+    return json.loads(path.read_text(encoding="utf-8"))["questions"]
+
+
+def rescore():
     """Recompute the metrics of saved results without running any model."""
-    by_id = {q["id"]: q for q in questions}
+    by_id = {q["id"]: q for path in (QUESTIONS_PATH, HELDOUT_PATH) for q in load_questions(path)}
     for path in sorted(RESULTS_DIR.glob("*.json")):
         saved = json.loads(path.read_text(encoding="utf-8"))
         for row in saved["rows"]:
@@ -199,16 +205,18 @@ def rescore(questions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--model", help="Ollama model (default: the app's model)")
+    parser.add_argument("--heldout", action="store_true",
+                        help="use the held-out questions")
     parser.add_argument("--retrieval-only", action="store_true")
     parser.add_argument("--rescore", action="store_true",
                         help="recompute metrics of saved results, no models needed")
     parser.add_argument("--name", help="name of the results file")
     args = parser.parse_args()
 
-    questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["questions"]
     if args.rescore:
-        rescore(questions)
+        rescore()
         return
+    questions = load_questions(HELDOUT_PATH if args.heldout else QUESTIONS_PATH)
 
     model = None
     if not args.retrieval_only:
@@ -226,6 +234,8 @@ def main():
             print(f"  got:      {row['answer'][:300]}")
 
     name = args.name or (model or "retrieval-only").replace(":", "-").replace("/", "-")
+    if args.heldout and not args.name:
+        name = f"heldout-{name}"
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     path = RESULTS_DIR / f"{name}.json"
     path.write_text(
