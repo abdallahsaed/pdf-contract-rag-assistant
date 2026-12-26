@@ -37,7 +37,10 @@ Cross-Encoder Reranker (reorders top candidates by relevance to the query)
 Generator (Ollama — Llama 3.2 1B, local inference)
     │
     ▼
-Grounded Answer + Source Page + Evidence
+Citation check (find the lines that support the answer)
+    │
+    ▼
+Answer + Page + Clause + Quote
 ```
 
 ## Why Hybrid Retrieval + Reranking?
@@ -75,6 +78,7 @@ pdf-rag-mvp/
 ├── hybrid_retriever.py          # Reciprocal Rank Fusion of dense + BM25
 ├── reranker.py                # cross-encoder reranking
 ├── generator.py               # LLM answer generation via Ollama
+├── citations.py               # finds and checks the lines that support an answer
 ├── pipeline.py                # orchestrates the full flow (CLI)
 ├── evaluation.py               # scores retrieval, answers and citations
 ├── eval/                      # test questions and saved results
@@ -115,7 +119,7 @@ streamlit run app.py
 
 ## Example
 
-Ask a question in plain English (e.g. *"What is the defects notification period?"* or *"What is the penalty for late payment?"*), and the system returns a concise, grounded answer along with the source page and the underlying contract text it was drawn from — so every answer can be traced back and verified.
+Ask a question in plain English (e.g. *"What is the defects notification period?"* or *"What is the penalty for late payment?"*), and the system returns a concise answer with the PDF page, the clause and the exact lines that support it. If no text supports the answer, it says so. How this works: [docs/citations.md](docs/citations.md).
 
 ## Evaluation
 

@@ -40,9 +40,10 @@ def test_unanswerable_question_needs_a_refusal():
 
 def test_citation_needs_both_the_right_page_and_the_right_text():
     text = "Percentage of Retention 14.3 5% of the Contract Price."
-    assert is_correct_citation(RETENTION, "8", text)
-    assert not is_correct_citation(RETENTION, "7", text)
-    assert not is_correct_citation(RETENTION, "8", "Some other clause")
+    assert is_correct_citation(RETENTION, {"page": 8, "quote": text})
+    assert not is_correct_citation(RETENTION, {"page": 7, "quote": text})
+    assert not is_correct_citation(RETENTION, {"page": 8, "quote": "Some other clause"})
+    assert not is_correct_citation(RETENTION, None)
 
 
 def test_first_hit_and_summary():

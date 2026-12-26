@@ -16,16 +16,11 @@ import re
 import time
 from pathlib import Path
 
+from citations import is_refusal
+
 QUESTIONS_PATH = Path("eval/questions.json")
 RESULTS_DIR = Path("eval/results")
 CONTEXT_SIZE = 3  # generator.py passes the top 3 chunks to the LLM
-
-REFUSAL = re.compile(
-    r"not (?:\w+ly )?(available|stated|provided|mentioned|specified|found|included)"
-    r"|does not (state|mention|specify|provide|contain|include)"
-    r"|no (information|mention)",
-    re.IGNORECASE,
-)
 
 
 # ------------------------------------------------------------
@@ -34,10 +29,6 @@ REFUSAL = re.compile(
 
 def matches(pattern, text):
     return re.search(pattern, " ".join(text.split()), re.IGNORECASE) is not None
-
-
-def is_refusal(answer):
-    return REFUSAL.search(answer) is not None
 
 
 def is_correct_answer(question, answer):
@@ -51,10 +42,12 @@ def is_correct_answer(question, answer):
     return all(matches(pattern, answer) for pattern in question["answer_must_match"])
 
 
-def is_correct_citation(question, page, evidence):
-    """The page shown to the user is right AND the text shown proves the answer."""
-    return str(page) in {str(p) for p in question["pages"]} and matches(
-        question["evidence"], evidence
+def is_correct_citation(question, citation):
+    """The cited page is right AND the quoted lines prove the answer."""
+    return (
+        citation is not None
+        and citation["page"] in question["pages"]
+        and matches(question["evidence"], citation["quote"])
     )
 
 
@@ -88,6 +81,13 @@ def summarize(rows):
             "correct_answer_and_citation": rate(
                 r["answer_correct"] and r["citation_correct"] for r in answerable
             ),
+            "correct_clause": rate(
+                r["citation"]["clause"] == r["expected_clause"]
+                for r in answerable if r["citation_correct"] and r["expected_clause"]
+            ),
+            "wrong_answer_with_citation": rate(
+                not r["answer_correct"] and r["citation"] is not None for r in rows
+            ),
             "refused_when_not_in_contract": rate(
                 r["answer_correct"] for r in unanswerable
             ),
@@ -101,10 +101,9 @@ def summarize(rows):
 # ------------------------------------------------------------
 
 def text_and_page(document):
-    """Chunk text and its real PDF page (loader.py stores pages from 0)."""
     if isinstance(document, dict):
-        return document["text"], document["metadata"]["page"] + 1
-    return document.page_content, document.metadata["page"] + 1
+        return document["text"], document["metadata"]["page"]
+    return document.page_content, document.metadata["page"]
 
 
 def run(questions, model=None):
@@ -146,12 +145,15 @@ def run(questions, model=None):
         if model:
             result = generate_answer(query, reranked, model=model)
             row["answer"] = result["answer"]
-            row["shown_page"] = result["page"]
+            row["citation"] = result["citation"] and {
+                key: result["citation"][key] for key in ("page", "clause", "quote")
+            }
             row["answer_correct"] = is_correct_answer(question, result["answer"])
             if question["kind"] != "unanswerable":
                 row["citation_correct"] = is_correct_citation(
-                    question, result["page"], result["evidence"]
+                    question, result["citation"]
                 )
+                row["expected_clause"] = question["clause"]
         row["seconds"] = round(time.perf_counter() - started, 2)
         rows.append(row)
         print(".", end="", flush=True)

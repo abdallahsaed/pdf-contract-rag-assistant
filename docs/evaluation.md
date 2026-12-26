@@ -22,14 +22,16 @@ Each answerable question stores the expected answer, the real PDF page and the t
 | `evidence_ranked_first` | It is first after reranking |
 | `evidence_in_llm_context` | It is in the top 3 chunks, which are all the LLM sees |
 | `correct_answer` | The answer has the expected value and is not a refusal |
-| `correct_citation` | The page **and** the evidence text shown to the user are both right |
+| `correct_citation` | The page **and** the quoted lines shown to the user are both right |
 | `correct_answer_and_citation` | Both of the above. This is the main score |
+| `correct_clause` | A correct citation also names the right clause |
+| `wrong_answer_with_citation` | A wrong answer still gets a citation (lower is better) |
 | `refused_when_not_in_contract` | An unanswerable question gets a refusal |
 | `wrongly_refused` | An answerable question gets a refusal (lower is better) |
 
 ## Baseline
 
-Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/results/llama3.2-1b.json`.
+Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/results/1-baseline-llama3.2-1b.json`.
 
 | Metric | Score |
 |---|---|
@@ -47,6 +49,13 @@ Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/resu
 1. **No citation is correct.** Pages are stored from 0 and shown as they are, so each is one too low. The app also always shows the first chunk, which held the proof in only 22 of 32 questions. Fixing the page number alone would give 22 / 32.
 2. **Most wrong answers come from the LLM step.** In 12 of the 15 wrong answers, the proving text was in the LLM's context. It refused, picked the wrong table column, or reversed the meaning.
 3. **Search misses are few.** The other 3 wrong answers did not have the proving text in the top 3 chunks.
+
+## Progress
+
+| Step | Correct answer | Correct citation | Both |
+|---|---|---|---|
+| 1. Baseline | 17 / 32 | 0 / 32 | 0 / 32 |
+| 2. [Citations](citations.md) | 18 / 32 | 19 / 32 | 18 / 32 |
 
 ## Run it
 
