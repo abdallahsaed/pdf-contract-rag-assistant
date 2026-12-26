@@ -198,7 +198,8 @@
       "evidence": "429,123,258",
       "answer_must_match": [
         "429,?123,?258"
-      ]
+      ],
+      "answer_must_not_match": "214,?561,?629"
     },
     {
       "id": "q15",

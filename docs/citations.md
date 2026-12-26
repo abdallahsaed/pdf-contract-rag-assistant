@@ -24,7 +24,9 @@ Same 40 questions, `llama3.2:1b`:
 
 | Metric | Before | After |
 |---|---|---|
-| Correct citation | 0 / 32 | **19 / 32** |
+| Citation precision | 0 / 40 | **19 / 23** |
+| Citation recall | 0 / 32 | **19 / 32** |
+| Citation F1 | 0 | **0.691** |
 | Correct answer and citation | 0 / 32 | **18 / 32** |
 | Correct clause, when the citation is right | not shown | 16 / 16 |
 | Correct answer | 17 / 32 | 18 / 32 |

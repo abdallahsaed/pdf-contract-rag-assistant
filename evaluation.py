@@ -5,6 +5,7 @@ Scores the full pipeline (retrieval, answer, citation) on eval/questions.json.
     python evaluation.py                       # default Ollama model
     python evaluation.py --model qwen3:4b      # compare another model
     python evaluation.py --retrieval-only      # no Ollama needed
+    python evaluation.py --rescore             # recompute saved results
 
 Scoring is rule-based (regular expressions), so the same output always gets
 the same score. What each metric means: docs/evaluation.md
@@ -59,40 +60,54 @@ def first_hit(question, chunks):
     return None
 
 
-def rate(values):
+def ratio(values):
     values = list(values)
-    return {"passed": sum(values), "total": len(values)}
+    passed = sum(values)
+    return {
+        "value": round(passed / len(values), 3) if values else None,
+        "count": f"{passed}/{len(values)}",
+    }
 
 
 def summarize(rows):
+    """Standard metrics. Each one is defined in docs/evaluation.md."""
     answerable = [r for r in rows if r["kind"] != "unanswerable"]
+    unanswerable = [r for r in rows if r["kind"] == "unanswerable"]
+    ranks = [r["rank"] for r in answerable]
+
     summary = {
-        "evidence_in_candidates": rate(r["in_candidates"] for r in answerable),
-        "evidence_ranked_first": rate(r["rank"] == 1 for r in answerable),
-        "evidence_in_llm_context": rate(
-            r["rank"] is not None and r["rank"] <= CONTEXT_SIZE for r in answerable
-        ),
+        "retrieval_recall@1": ratio(r == 1 for r in ranks),
+        "retrieval_recall@3": ratio(r is not None and r <= CONTEXT_SIZE for r in ranks),
+        "retrieval_recall@5": ratio(r is not None for r in ranks),
+        "retrieval_recall_before_reranking": ratio(r["in_candidates"] for r in answerable),
+        "retrieval_mrr@5": {"value": round(sum(1 / r for r in ranks if r) / len(ranks), 3)},
     }
-    if "answer" in rows[0]:
-        unanswerable = [r for r in rows if r["kind"] == "unanswerable"]
-        summary.update({
-            "correct_answer": rate(r["answer_correct"] for r in answerable),
-            "correct_citation": rate(r["citation_correct"] for r in answerable),
-            "correct_answer_and_citation": rate(
-                r["answer_correct"] and r["citation_correct"] for r in answerable
-            ),
-            "correct_clause": rate(
-                r["citation"]["clause"] == r["expected_clause"]
-                for r in answerable if r["citation_correct"] and r["expected_clause"]
-            ),
-            "wrong_answer_with_citation": rate(
-                not r["answer_correct"] and r["citation"] is not None for r in rows
-            ),
-            "refused_when_not_in_contract": rate(
-                r["answer_correct"] for r in unanswerable
-            ),
-            "wrongly_refused": rate(is_refusal(r["answer"]) for r in answerable),
-        })
+    if "answer" not in rows[0]:
+        return summary
+
+    answered = [r for r in rows if not is_refusal(r["answer"])]
+    cited = [r for r in rows if r["citation"]]
+    right_citations = sum(r["citation_correct"] for r in answerable)
+    summary.update({
+        "answer_accuracy": ratio(r["answer_correct"] for r in answerable),
+        "answer_precision": ratio(r["answer_correct"] for r in answered),
+        "citation_precision": ratio(r.get("citation_correct", False) for r in cited),
+        "citation_recall": ratio(r["citation_correct"] for r in answerable),
+        "citation_f1": {
+            "value": round(2 * right_citations / (len(cited) + len(answerable)), 3)
+        },
+        "answer_and_citation_correct": ratio(
+            r["answer_correct"] and r["citation_correct"] for r in answerable
+        ),
+        "clause_accuracy": ratio(
+            r["citation"]["clause"] == r["expected_clause"]
+            for r in answerable if r["citation_correct"] and r["expected_clause"]
+        ),
+        "refusal_accuracy": ratio(r["answer_correct"] for r in unanswerable),
+        "wrong_answer_with_citation": {
+            "count": str(sum(not r["answer_correct"] and bool(r["citation"]) for r in rows))
+        },
+    })
     return summary
 
 
@@ -161,24 +176,49 @@ def run(questions, model=None):
     return rows
 
 
+def print_summary(summary):
+    for metric, score in summary.items():
+        value = "" if score.get("value") is None else f"{score['value']:.3f}"
+        print(f"{metric:36} {value:>6}  {score.get('count', '')}")
+
+
+def rescore(questions):
+    """Recompute the metrics of saved results without running any model."""
+    by_id = {q["id"]: q for q in questions}
+    for path in sorted(RESULTS_DIR.glob("*.json")):
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        for row in saved["rows"]:
+            if "answer" in row:
+                row["answer_correct"] = is_correct_answer(by_id[row["id"]], row["answer"])
+        saved["summary"] = summarize(saved["rows"])
+        path.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"\n{path.name}")
+        print_summary(saved["summary"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--model", help="Ollama model (default: the app's model)")
     parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument("--rescore", action="store_true",
+                        help="recompute metrics of saved results, no models needed")
     parser.add_argument("--name", help="name of the results file")
     args = parser.parse_args()
+
+    questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["questions"]
+    if args.rescore:
+        rescore(questions)
+        return
 
     model = None
     if not args.retrieval_only:
         from generator import DEFAULT_MODEL
         model = args.model or DEFAULT_MODEL
 
-    questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["questions"]
     rows = run(questions, model)
     summary = summarize(rows)
 
-    for metric, score in summary.items():
-        print(f"{metric:32} {score['passed']:>3} / {score['total']}")
+    print_summary(summary)
     for row in rows:
         if row.get("answer_correct") is False:
             print(f"\nWRONG {row['id']} {row['question']}")

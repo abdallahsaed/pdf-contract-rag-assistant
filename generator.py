@@ -67,7 +67,8 @@ Direct answer:"""
     response = ollama.generate(
         model=model,
         prompt=prompt,
-        options={"temperature": 0}
+        think=False,  # answer directly; ignored by models that cannot think
+        options={"temperature": 0, "num_ctx": 4096}  # fits a 4 GB GPU
     )
 
     answer = response["response"].strip()

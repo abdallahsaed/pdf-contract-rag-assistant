@@ -1,45 +1,58 @@
 {
   "model": "llama3.2:1b",
   "summary": {
-    "evidence_in_candidates": {
-      "passed": 31,
-      "total": 32
+    "retrieval_recall@1": {
+      "value": 0.688,
+      "count": "22/32"
     },
-    "evidence_ranked_first": {
-      "passed": 22,
-      "total": 32
+    "retrieval_recall@3": {
+      "value": 0.906,
+      "count": "29/32"
     },
-    "evidence_in_llm_context": {
-      "passed": 29,
-      "total": 32
+    "retrieval_recall@5": {
+      "value": 0.969,
+      "count": "31/32"
     },
-    "correct_answer": {
-      "passed": 18,
-      "total": 32
+    "retrieval_recall_before_reranking": {
+      "value": 0.969,
+      "count": "31/32"
     },
-    "correct_citation": {
-      "passed": 19,
-      "total": 32
+    "retrieval_mrr@5": {
+      "value": 0.801
     },
-    "correct_answer_and_citation": {
-      "passed": 18,
-      "total": 32
+    "answer_accuracy": {
+      "value": 0.562,
+      "count": "18/32"
     },
-    "correct_clause": {
-      "passed": 16,
-      "total": 16
+    "answer_precision": {
+      "value": 0.75,
+      "count": "18/24"
+    },
+    "citation_precision": {
+      "value": 0.826,
+      "count": "19/23"
+    },
+    "citation_recall": {
+      "value": 0.594,
+      "count": "19/32"
+    },
+    "citation_f1": {
+      "value": 0.691
+    },
+    "answer_and_citation_correct": {
+      "value": 0.562,
+      "count": "18/32"
+    },
+    "clause_accuracy": {
+      "value": 1.0,
+      "count": "16/16"
+    },
+    "refusal_accuracy": {
+      "value": 1.0,
+      "count": "8/8"
     },
     "wrong_answer_with_citation": {
-      "passed": 5,
-      "total": 40
-    },
-    "refused_when_not_in_contract": {
-      "passed": 8,
-      "total": 8
-    },
-    "wrongly_refused": {
-      "passed": 8,
-      "total": 32
+      "count": "5"
     }
   },
   "rows": [

@@ -16,33 +16,50 @@ Each answerable question stores the expected answer, the real PDF page and the t
 
 ## Metrics
 
-| Metric | Passes when |
+**Retrieval.** Each question has one proving passage, so recall@k is the share of questions where it is in the top k chunks.
+
+| Metric | Meaning |
 |---|---|
-| `evidence_in_candidates` | The proving text is among the chunks found by dense + BM25 search |
-| `evidence_ranked_first` | It is first after reranking |
-| `evidence_in_llm_context` | It is in the top 3 chunks, which are all the LLM sees |
-| `correct_answer` | The answer has the expected value and is not a refusal |
-| `correct_citation` | The page **and** the quoted lines shown to the user are both right |
-| `correct_answer_and_citation` | Both of the above. This is the main score |
-| `correct_clause` | A correct citation also names the right clause |
-| `wrong_answer_with_citation` | A wrong answer still gets a citation (lower is better) |
-| `refused_when_not_in_contract` | An unanswerable question gets a refusal |
-| `wrongly_refused` | An answerable question gets a refusal (lower is better) |
+| `retrieval_recall@1`, `@3`, `@5` | The proving text is in the top 1, 3 or 5 chunks after reranking. The LLM sees the top 3 |
+| `retrieval_recall_before_reranking` | It is anywhere in the dense + BM25 results |
+| `retrieval_mrr@5` | Mean of 1 / rank of the proving chunk: 1.0 means always first |
+
+**Answers**
+
+| Metric | Meaning |
+|---|---|
+| `answer_accuracy` | Correct answers / all 32 answerable questions |
+| `answer_precision` | Correct answers / questions the model did not refuse: how far to trust an answer when it gives one |
+| `refusal_accuracy` | Refusals / the 8 questions the contract does not answer |
+
+**Citations.** A citation is correct when the page **and** the quoted lines are both right.
+
+| Metric | Meaning |
+|---|---|
+| `citation_precision` | Correct citations / citations shown |
+| `citation_recall` | Correct citations / all 32 answerable questions |
+| `citation_f1` | Harmonic mean of the two |
+| `answer_and_citation_correct` | Both right for the same question |
+| `clause_accuracy` | A correct citation also names the right clause |
+| `wrong_answer_with_citation` | Number of wrong answers that still got a citation (lower is better) |
+
+Precision and recall need a set of returned items, so they apply to retrieval and citations. A single answer is right or wrong, so it gets accuracy.
 
 ## Baseline
 
 Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/results/1-baseline-llama3.2-1b.json`.
 
-| Metric | Score |
-|---|---|
-| Evidence in candidates | 31 / 32 |
-| Evidence ranked first | 22 / 32 |
-| Evidence in LLM context | 29 / 32 |
-| Correct answer | 17 / 32 |
-| Correct citation | **0 / 32** |
-| Correct answer and citation | **0 / 32** |
-| Refused when not in contract | 8 / 8 |
-| Wrongly refused (lower is better) | 8 / 32 |
+| Metric | Score | Count |
+|---|---|---|
+| Retrieval recall@1 | 0.688 | 22 / 32 |
+| Retrieval recall@3 | 0.906 | 29 / 32 |
+| Retrieval recall@5 | 0.969 | 31 / 32 |
+| Retrieval MRR@5 | 0.801 | |
+| Answer accuracy | 0.531 | 17 / 32 |
+| Answer precision | 0.708 | 17 / 24 |
+| Citation precision | **0.000** | 0 / 40 |
+| Citation recall | **0.000** | 0 / 32 |
+| Refusal accuracy | 1.000 | 8 / 8 |
 
 ## Findings
 
@@ -52,10 +69,11 @@ Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/resu
 
 ## Progress
 
-| Step | Correct answer | Correct citation | Both |
-|---|---|---|---|
-| 1. Baseline | 17 / 32 | 0 / 32 | 0 / 32 |
-| 2. [Citations](citations.md) | 18 / 32 | 19 / 32 | 18 / 32 |
+| Step | Answer accuracy | Citation precision | Citation recall | Citation F1 |
+|---|---|---|---|---|
+| 1. Baseline, `llama3.2:1b` | 0.531 | 0.000 | 0.000 | 0.000 |
+| 2. [Citations](citations.md), same model | 0.562 | 0.826 | 0.594 | 0.691 |
+| 3. [Model comparison](models.md), `llama3.2:3b` | **0.812** | **0.833** | **0.781** | **0.806** |
 
 ## Run it
 
@@ -63,6 +81,7 @@ Original pipeline, `llama3.2:1b` (8-bit, temperature 0). Full output: `eval/resu
 python evaluation.py                    # default model
 python evaluation.py --model <name>     # any model pulled in Ollama
 python evaluation.py --retrieval-only   # no Ollama needed
+python evaluation.py --rescore          # recompute metrics of saved results
 pip install pytest && python -m pytest tests   # checks the scoring code
 ```
 

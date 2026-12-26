@@ -1,37 +1,58 @@
 {
   "model": "llama3.2:1b",
   "summary": {
-    "evidence_in_candidates": {
-      "passed": 31,
-      "total": 32
+    "retrieval_recall@1": {
+      "value": 0.688,
+      "count": "22/32"
     },
-    "evidence_ranked_first": {
-      "passed": 22,
-      "total": 32
+    "retrieval_recall@3": {
+      "value": 0.906,
+      "count": "29/32"
     },
-    "evidence_in_llm_context": {
-      "passed": 29,
-      "total": 32
+    "retrieval_recall@5": {
+      "value": 0.969,
+      "count": "31/32"
     },
-    "correct_answer": {
-      "passed": 17,
-      "total": 32
+    "retrieval_recall_before_reranking": {
+      "value": 0.969,
+      "count": "31/32"
     },
-    "correct_citation": {
-      "passed": 0,
-      "total": 32
+    "retrieval_mrr@5": {
+      "value": 0.801
     },
-    "correct_answer_and_citation": {
-      "passed": 0,
-      "total": 32
+    "answer_accuracy": {
+      "value": 0.531,
+      "count": "17/32"
     },
-    "refused_when_not_in_contract": {
-      "passed": 8,
-      "total": 8
+    "answer_precision": {
+      "value": 0.708,
+      "count": "17/24"
     },
-    "wrongly_refused": {
-      "passed": 8,
-      "total": 32
+    "citation_precision": {
+      "value": 0.0,
+      "count": "0/40"
+    },
+    "citation_recall": {
+      "value": 0.0,
+      "count": "0/32"
+    },
+    "citation_f1": {
+      "value": 0.0
+    },
+    "answer_and_citation_correct": {
+      "value": 0.0,
+      "count": "0/32"
+    },
+    "clause_accuracy": {
+      "value": null,
+      "count": "0/0"
+    },
+    "refusal_accuracy": {
+      "value": 1.0,
+      "count": "8/8"
+    },
+    "wrong_answer_with_citation": {
+      "count": "15"
     }
   },
   "rows": [
@@ -53,10 +74,14 @@
       "in_candidates": true,
       "rank": 2,
       "answer": "The defects notification period is 12 months (365 days) from the Taking Over Certificate.",
-      "shown_page": "52",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 7.52
+      "seconds": 7.52,
+      "citation": {
+        "page": 52,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q02",
@@ -76,10 +101,14 @@
       "in_candidates": false,
       "rank": null,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "6",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 3.29
+      "seconds": 3.29,
+      "citation": {
+        "page": 6,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q03",
@@ -99,10 +128,14 @@
       "in_candidates": true,
       "rank": 3,
       "answer": "The amount of Performance Security is 5% of the Accepted Contract Amount (excluding the Provisional sum), in the currencies and proportions in which the Contract Price is payable.",
-      "shown_page": "28",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.59
+      "seconds": 3.59,
+      "citation": {
+        "page": 28,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q04",
@@ -122,10 +155,14 @@
       "in_candidates": true,
       "rank": 5,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "29",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 3.1
+      "seconds": 3.1,
+      "citation": {
+        "page": 29,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q05",
@@ -145,10 +182,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The normal working hours are stated as 6.5 8:00 AM to 5:00 PM, 6 days per week.",
-      "shown_page": "6",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 2.88
+      "seconds": 2.88,
+      "citation": {
+        "page": 6,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q06",
@@ -168,10 +209,14 @@
       "in_candidates": true,
       "rank": 2,
       "answer": "The delay damages per week for finishing the whole project late are 1% of the final Contract Price.",
-      "shown_page": "7",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.15
+      "seconds": 3.15,
+      "citation": {
+        "page": 7,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q07",
@@ -191,10 +236,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The maximum amount of delay damages is 8.7% of the final Contract Price.",
-      "shown_page": "7",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 2.31
+      "seconds": 2.31,
+      "citation": {
+        "page": 7,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q08",
@@ -214,10 +263,14 @@
       "in_candidates": true,
       "rank": 3,
       "answer": "The retention percentage is 5% of the Contract Price.",
-      "shown_page": "63",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 2.61
+      "seconds": 2.61,
+      "citation": {
+        "page": 63,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q09",
@@ -237,10 +290,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "7",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 2.48
+      "seconds": 2.48,
+      "citation": {
+        "page": 7,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q10",
@@ -260,10 +317,14 @@
       "in_candidates": true,
       "rank": 4,
       "answer": "The Engineer has 112 days after receiving a statement and supporting documents to issue the relevant Payment Certificate.",
-      "shown_page": "62",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 3.11
+      "seconds": 3.11,
+      "citation": {
+        "page": 62,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q11",
@@ -283,10 +344,14 @@
       "in_candidates": true,
       "rank": 2,
       "answer": "The financing charge on delayed payments is 5% of the delayed payments.",
-      "shown_page": "63",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.13
+      "seconds": 3.13,
+      "citation": {
+        "page": 63,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q12",
@@ -306,10 +371,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "7",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 2.91
+      "seconds": 2.91,
+      "citation": {
+        "page": 7,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q13",
@@ -329,10 +398,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The place of Arbitration is stated in the Appendix to Tender.",
-      "shown_page": "7",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 2.86
+      "seconds": 2.86,
+      "citation": {
+        "page": 7,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q14",
@@ -353,10 +426,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The grand total contract amount for two blocks is 429,123,258.",
-      "shown_page": "81",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 4.39
+      "seconds": 4.39,
+      "citation": {
+        "page": 81,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q15",
@@ -376,10 +453,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The Basic Scope (Stage 1) amount for one block is: 287,584,996",
-      "shown_page": "81",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 3.84
+      "seconds": 3.84,
+      "citation": {
+        "page": 81,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q16",
@@ -399,10 +480,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The skeleton works cost for one block is 84,338,150.",
-      "shown_page": "81",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 2.14
+      "seconds": 2.14,
+      "citation": {
+        "page": 81,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q17",
@@ -422,10 +507,14 @@
       "in_candidates": true,
       "rank": 2,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "82",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 4.11
+      "seconds": 4.11,
+      "citation": {
+        "page": 82,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q18",
@@ -445,10 +534,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The daily penalty for not appointing a safety engineer is 6,500/- for each day of delay.",
-      "shown_page": "82",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 2.51
+      "seconds": 2.51,
+      "citation": {
+        "page": 82,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q19",
@@ -468,10 +561,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The Employer must give notice to the Contractor not less than 15 days before the intended date of replacement.",
-      "shown_page": "27",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 4.53
+      "seconds": 4.53,
+      "citation": {
+        "page": 27,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q20",
@@ -491,10 +588,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "28",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 3.15
+      "seconds": 3.15,
+      "citation": {
+        "page": 28,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q21",
@@ -514,10 +615,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "29",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 2.9
+      "seconds": 2.9,
+      "citation": {
+        "page": 29,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q22",
@@ -537,10 +642,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The Contractor must give notice of unforeseeable physical conditions within 7 days from the date any unforeseeable adverse physical condition has been encountered.",
-      "shown_page": "32",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.33
+      "seconds": 3.33,
+      "citation": {
+        "page": 32,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q23",
@@ -560,10 +669,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "34",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 3.04
+      "seconds": 3.04,
+      "citation": {
+        "page": 34,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q24",
@@ -583,10 +696,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The Contractor must submit the detailed work programme within 14 days from the Commencement Date of the Contract.",
-      "shown_page": "44",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.15
+      "seconds": 3.15,
+      "citation": {
+        "page": 44,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q25",
@@ -606,10 +723,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "After 28 days of suspension.",
-      "shown_page": "48",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 2.22
+      "seconds": 2.22,
+      "citation": {
+        "page": 48,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q26",
@@ -629,10 +750,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The defects notification period can be extended by more than two years.",
-      "shown_page": "52",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 0.92
+      "seconds": 0.92,
+      "citation": {
+        "page": 52,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q27",
@@ -652,10 +777,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The Contractor has 14 days to remedy any defect or damage.",
-      "shown_page": "52",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 2.83
+      "seconds": 2.83,
+      "citation": {
+        "page": 52,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q28",
@@ -675,10 +804,14 @@
       "in_candidates": true,
       "rank": 2,
       "answer": "The Contractor must submit the Statement at Completion within 84 days after receiving the Taking-Over Certificate for the Works.",
-      "shown_page": "64",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.1
+      "seconds": 3.1,
+      "citation": {
+        "page": 64,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q29",
@@ -698,10 +831,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The Employer must give 28 days' notice to the Contractor before terminating the Contract for Contractor default.",
-      "shown_page": "67",
       "answer_correct": false,
       "citation_correct": false,
-      "seconds": 3.01
+      "seconds": 3.01,
+      "citation": {
+        "page": 67,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q30",
@@ -721,10 +858,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The Contractor shall be held responsible, and be liable, for a 10 years commencing from the date of issuance of the Performance Certificate.",
-      "shown_page": "70",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.22
+      "seconds": 3.22,
+      "citation": {
+        "page": 70,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q31",
@@ -744,10 +885,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "The deadline for giving notice of Force Majeure is 14 days after the Party became aware, or should have become aware, of the relevant event or circumstance constituting Force Majeure.",
-      "shown_page": "75",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 3.68
+      "seconds": 3.68,
+      "citation": {
+        "page": 75,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q32",
@@ -767,10 +912,14 @@
       "in_candidates": true,
       "rank": 1,
       "answer": "(a) three",
-      "shown_page": "78",
       "answer_correct": true,
       "citation_correct": false,
-      "seconds": 2.04
+      "seconds": 2.04,
+      "citation": {
+        "page": 78,
+        "clause": null
+      },
+      "expected_clause": null
     },
     {
       "id": "q33",
@@ -786,9 +935,12 @@
         50
       ],
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "45",
       "answer_correct": true,
-      "seconds": 2.88
+      "seconds": 2.88,
+      "citation": {
+        "page": 45,
+        "clause": null
+      }
     },
     {
       "id": "q34",
@@ -804,9 +956,12 @@
         46
       ],
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "44",
       "answer_correct": true,
-      "seconds": 2.16
+      "seconds": 2.16,
+      "citation": {
+        "page": 44,
+        "clause": null
+      }
     },
     {
       "id": "q35",
@@ -822,9 +977,12 @@
         40
       ],
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "44",
       "answer_correct": true,
-      "seconds": 2.11
+      "seconds": 2.11,
+      "citation": {
+        "page": 44,
+        "clause": null
+      }
     },
     {
       "id": "q36",
@@ -840,9 +998,12 @@
         78
       ],
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "64",
       "answer_correct": true,
-      "seconds": 2.72
+      "seconds": 2.72,
+      "citation": {
+        "page": 64,
+        "clause": null
+      }
     },
     {
       "id": "q37",
@@ -858,9 +1019,12 @@
         65
       ],
       "answer": "The LEED certification level required for the project is not explicitly stated in the provided context.",
-      "shown_page": "51",
       "answer_correct": true,
-      "seconds": 2.62
+      "seconds": 2.62,
+      "citation": {
+        "page": 51,
+        "clause": null
+      }
     },
     {
       "id": "q38",
@@ -876,9 +1040,12 @@
         7
       ],
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "44",
       "answer_correct": true,
-      "seconds": 2.27
+      "seconds": 2.27,
+      "citation": {
+        "page": 44,
+        "clause": null
+      }
     },
     {
       "id": "q39",
@@ -894,9 +1061,12 @@
         40
       ],
       "answer": "The working hours during Ramadan are not explicitly stated in the provided context.",
-      "shown_page": "6",
       "answer_correct": true,
-      "seconds": 0.96
+      "seconds": 0.96,
+      "citation": {
+        "page": 6,
+        "clause": null
+      }
     },
     {
       "id": "q40",
@@ -912,9 +1082,12 @@
         41
       ],
       "answer": "The answer is not available in the provided context.",
-      "shown_page": "34",
       "answer_correct": true,
-      "seconds": 1.7
+      "seconds": 1.7,
+      "citation": {
+        "page": 34,
+        "clause": null
+      }
     }
   ]
 }

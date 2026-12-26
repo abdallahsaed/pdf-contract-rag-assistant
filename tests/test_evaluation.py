@@ -27,7 +27,7 @@ def test_wrong_or_refused_answer_fails():
 
 
 def test_reversed_meaning_fails():
-    q = next(q for q in QUESTIONS if q.get("answer_must_not_match"))
+    q = next(q for q in QUESTIONS if "extended" in q["question"])
     assert is_correct_answer(q, "It cannot be extended by more than two years.")
     assert not is_correct_answer(q, "It can be extended by more than two years.")
 
@@ -50,6 +50,30 @@ def test_first_hit_and_summary():
     good = ("Percentage of Retention 14.3\n5% of the Contract Price.", 8)
     assert first_hit(RETENTION, [("other", 8), good]) == 2
     assert first_hit(RETENTION, [("other", 8)]) is None
-    summary = summarize([{"kind": "table", "in_candidates": True, "rank": 2}])
-    assert summary["evidence_ranked_first"] == {"passed": 0, "total": 1}
-    assert summary["evidence_in_llm_context"] == {"passed": 1, "total": 1}
+
+
+def test_metrics():
+    def row(rank, answer, correct, cited, cited_correct, kind="table"):
+        return {
+            "kind": kind, "rank": rank, "in_candidates": True, "answer": answer,
+            "answer_correct": correct, "expected_clause": "14.3",
+            "citation": {"clause": "14.3"} if cited else None,
+            "citation_correct": cited_correct,
+        }
+
+    metrics = summarize([
+        row(1, "5%", True, True, True),
+        row(2, "10%", False, True, False),
+        row(None, REFUSAL, False, False, False),
+        row(4, "7 days", True, True, True),
+        {"kind": "unanswerable", "answer": REFUSAL, "answer_correct": True, "citation": None},
+    ])
+    assert metrics["retrieval_recall@1"]["count"] == "1/4"
+    assert metrics["retrieval_recall@3"]["count"] == "2/4"
+    assert metrics["retrieval_mrr@5"]["value"] == round((1 + 1 / 2 + 1 / 4) / 4, 3)
+    assert metrics["answer_accuracy"]["count"] == "2/4"
+    assert metrics["answer_precision"]["count"] == "2/3"
+    assert metrics["citation_precision"]["count"] == "2/3"
+    assert metrics["citation_recall"]["count"] == "2/4"
+    assert metrics["citation_f1"]["value"] == 0.571
+    assert metrics["wrong_answer_with_citation"]["count"] == "1"

@@ -63,7 +63,7 @@ Dense (embedding-based) retrieval is good at matching *meaning*, but can miss ex
 
 Everything runs **fully offline and locally** — no paid APIs (e.g. OpenAI) are used anywhere in the pipeline.
 
-**Note on model choice:** the pipeline was tested with `llama3.2:1b` rather than the larger `3b` variant, since the development GPU (Quadro M1200) does not have enough VRAM to run `3b` without out-of-memory errors. Swapping in a larger model is a one-line change in `generator.py` on more capable hardware.
+**Note on model choice:** five models are compared in [docs/models.md](docs/models.md), where `llama3.2:3b` scored best. The default is still `llama3.2:1b`: the pipeline was first tested with `llama3.2:1b` rather than the larger `3b` variant, since the development GPU (Quadro M1200) does not have enough VRAM to run `3b` without out-of-memory errors. To use another model, pull it in Ollama and set the `OLLAMA_MODEL` environment variable.
 
 ## Project Structure
 
